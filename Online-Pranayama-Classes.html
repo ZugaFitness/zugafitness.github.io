@@ -565,7 +565,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="row text-center mb-4">
       <div class="col-12">
         <h2 style="color: #333; font-weight: bold;">Investment & Scheduling</h2>
-        <p style="color: #666;">Only 15 spots available for Q3. Secure your dedicated 30-minute weekly slots.</p>
+        <p style="color: #666;">Small cohorts and limited 1-on-1 slots each month - apply below and we'll confirm availability.</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8">
+        <form id="pranayama-enquiry-form" action="https://formspree.io/f/mnjlyoqr" method="POST" class="p-4 p-md-5 bg-white rounded shadow-sm">
+          <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html">
+          <input type="hidden" name="_subject" value="New Pranayama Enquiry - Zuga Fitness">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="service_enquired" value="Online Pranayama Classes">
+          <h3 class="mb-4">Apply for a Pranayama Track</h3>
+          <div class="mb-3">
+            <label for="pranayama-name" class="form-label">Name</label>
+            <input id="pranayama-name" name="name" type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="pranayama-email" class="form-label">Email</label>
+            <input id="pranayama-email" name="email" type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="pranayama-whatsapp" class="form-label">WhatsApp</label>
+            <input id="pranayama-whatsapp" name="whatsapp" type="tel" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="pranayama-preferred-time" class="form-label">Preferred Time</label>
+            <input id="pranayama-preferred-time" name="preferred_time" type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="pranayama-track" class="form-label">Track</label>
+            <select id="pranayama-track" name="track" class="form-control" required>
+              <option value="" selected disabled>Select a track</option>
+              <option value="Group Foundations">Group Foundations</option>
+              <option value="1-on-1 Stress & Anxiety">1-on-1 Stress & Anxiety</option>
+              <option value="1-on-1 Sleep">1-on-1 Sleep</option>
+              <option value="1-on-1 Energy & Focus">1-on-1 Energy & Focus</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="background-color: #E8690A; border: none;">Apply Now</button>
+          <div class="form-success" style="display:none; color:#155724; margin-top:1rem;" role="status">Thanks! Your enquiry has been received. We'll confirm availability shortly.</div>
+          <div class="form-error" style="display:none; color:#721c24; margin-top:1rem;" role="alert">Something went wrong. Please try again or email hello@zugafitness.in.</div>
+        </form>
       </div>
     </div>
 
@@ -865,6 +906,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- FAQ structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need any yoga experience for Pranayama?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No experience is needed. Pranayama is a seated practice that can be performed by anyone, regardless of their flexibility or prior yoga knowledge. Our instructors guide you through every step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time of day is best for these sessions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pranayama can be practiced at any time, but it's especially effective in the morning for clarity or in the evening to wind down for sleep. We offer sessions across multiple time zones to fit your schedule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Pranayama help with anxiety or insomnia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, absolutely. Pranayama techniques like Nadi Shodhana and Box Breathing stimulate the Vagus nerve through controlled diaphragmatic engagement. This process activates the parasympathetic nervous system, effectively lowering cortisol levels, slowing heart rate, and promoting a state of deep relaxation that helps combat anxiety and insomnia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need to join — any equipment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You don't need a yoga mat or special gear. Just a quiet space, a comfortable chair or floor cushion, and earphones to hear the instructor clearly."
+      }
+    }
+  ]
+}
+</script>
 <!-- FINAL CTA BANNER -->
 <section class="final-cta">
   <div class="container">
@@ -875,6 +957,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+<script>
+  (function () {
+    const form = document.getElementById('pranayama-enquiry-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const successBox = form.querySelector('.form-success');
+      const errorBox = form.querySelector('.form-error');
+      button.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (!response.ok) throw new Error('Form submission failed');
+        form.querySelectorAll('input:not([type="hidden"]), select, button').forEach(function (field) {
+          field.style.display = 'none';
+        });
+        successBox.style.display = 'block';
+        setTimeout(function () { window.location.href = '/thank-you.html'; }, 2500);
+      } catch (error) {
+        errorBox.style.display = 'block';
+        button.disabled = false;
+      }
+    });
+  })();
+</script>
 
 <section data-bs-version="5.1" class="footer3 cid-uEEJbxW94M" once="footers" id="footer-3-uEEJbxW94M">
     <div class="container">
