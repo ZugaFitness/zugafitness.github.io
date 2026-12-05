@@ -319,14 +319,8 @@ body.loaded .lm:nth-child(2) span{transform:none;transition-delay:.22s}
 .s-dur{display:flex;align-items:center;gap:.4rem;font-size:.83rem;color:var(--soft)}
 .s-dur svg{width:14px;height:14px}
 .s-mats{font-size:.8rem;color:var(--soft)}
-.s-mats.low{color:var(--clay);font-weight:700}
-.s-mats.full{font-weight:700}
 .btn-reserve{justify-self:end;font-weight:700;font-size:.83rem;padding:.55rem 1.15rem;border:1.5px solid var(--ink);border-radius:99px;display:inline-flex;align-items:center;gap:.4rem;transition:.25s var(--ease)}
 .btn-reserve:hover{background:var(--ink);color:var(--paper)}
-.btn-reserve.reserved{background:var(--sage);border-color:var(--sage);color:var(--paper)}
-.btn-reserve.reserved:hover{background:var(--clay-d);border-color:var(--clay-d)}
-.btn-reserve.waitlist{border-style:dashed;color:var(--soft)}
-.btn-reserve.waitlisted{border-style:dashed;color:var(--sage);cursor:default}
 /* floating hover preview */
 .float-img{position:fixed;top:0;left:0;z-index:30;pointer-events:none}
 .fi-card{width:250px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.82) rotate(-5deg);transition:opacity .3s var(--ease),transform .35s var(--ease);box-shadow:0 26px 60px -18px rgba(33,30,25,.45)}
@@ -809,6 +803,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="eyebrow" style="justify-content: center;">Have Questions?</p>
         <h2 class="title" style="margin-bottom: 2rem;">Get in <em>touch.</em></h2>
         <form action="https://formspree.io/f/mljnrzwd" method="POST" style="display: flex; flex-direction: column; gap: 1rem; text-align: left;">
+          <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html">
+          <input type="hidden" name="_subject" value="New Hybrid Membership Request - Zuga Fitness">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="service_enquired" value="Hybrid Fitness">
           <div class="field">
             <label for="cName">Name</label>
             <input type="text" id="cName" name="name" required placeholder="Your Name">
@@ -991,15 +989,13 @@ function genSessions(){
 
       const cName = c.isHybrid ? getHybridName(istD) : c.name;
 
-      out.push({ ...c, name: cName, date: dt, mats: 3 + Math.floor(Math.random() * 12) });
+      out.push({ ...c, name: cName, date: dt });
     });
   }
   out.sort((a, b) => a.date - b.date);
   return out.slice(0, 9);
 }
 let sessions = genSessions();
-const reserved = new Set(), waitlisted = new Set();
-const sid = s => s.seed + s.date.toISOString();
 
 function fmtTime(dt){
   return dt.toLocaleTimeString('en-US', {
@@ -1037,39 +1033,17 @@ function renderSchedule(){
 function refreshRow(i){
   const s = sessions[i], row = $(`.s-row[data-i="${i}"]`);
   if (!row) return;
-  const matsEl = $('.s-mats', row), btn = $('.btn-reserve', row), id = sid(s);
+  const matsEl = $('.s-mats', row), btn = $('.btn-reserve', row);
   matsEl.className = 's-mats';
-  if (reserved.has(id)){
-    matsEl.textContent = `${s.mats} mat${s.mats === 1 ? '' : 's'} left`;
-    btn.className = 'btn-reserve reserved';
-    btn.innerHTML = CHECK_SVG + 'Reserved';
-  } else if (waitlisted.has(id)){
-    matsEl.textContent = 'Class full';
-    btn.className = 'btn-reserve waitlisted';
-    btn.innerHTML = CHECK_SVG + 'On waitlist';
-  } else if (s.mats <= 0){
-    matsEl.textContent = 'Class full';
-    matsEl.classList.add('full');
-    btn.className = 'btn-reserve waitlist';
-    btn.textContent = 'Join waitlist';
-  } else {
-    matsEl.textContent = `${s.mats} mat${s.mats === 1 ? '' : 's'} left`;
-    if (s.mats <= 4){ matsEl.classList.add('low'); matsEl.textContent = `Only ${s.mats} left`; }
-    btn.className = 'btn-reserve';
-    btn.textContent = 'Reserve';
-  }
+  matsEl.textContent = 'Reservations held 10 minutes past start time.';
+  btn.className = 'btn-reserve';
+  btn.textContent = 'Reserve';
 }
 
 function bindSchedule(){
   $$('.s-row').forEach(row => {
     const i = +row.dataset.i, s = sessions[i];
     row.querySelector('.btn-reserve').addEventListener('click', () => {
-      if (s.mats <= 0 && !waitlisted.has(sid(s))) {
-        toast(`You're on the waitlist for ${s.name}. We'll email if a mat opens.`);
-        waitlisted.add(sid(s));
-        refreshRow(i);
-        return;
-      }
       const tzName = $('#tzSelect').options[$('#tzSelect').selectedIndex].text;
       const targetTime = fmtTime(s.date) + ' ' + tzName;
       const targetDate = fmtDate(s.date).join(', ');
