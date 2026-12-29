@@ -49,6 +49,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   },
   "description": "Zuga Fitness offers live online yoga classes and virtual yoga classes across EST, GMT, and GST timezones, serving 500+ students globally with interactive online dance fitness classes.",
   "areaServed": "India",
+  "offers": {
+    "@type": "Offer",
+    "name": "Group Yoga",
+    "price": "2500",
+    "priceCurrency": "INR"
+  },
   "url": "https://zugafitness.in/Online-Yoga-Classes.html"
 }</script>
 
@@ -796,9 +802,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div style="background: white; padding: 40px; border-radius: 20px; height: 100%; display: flex; flex-direction: column;">
           <h3 class="display-5 mb-3" style="color: var(--text-color);">Online Yoga for Advanced — Deepening Biomechanical Edge</h3>
           <p class="display-7 mb-4" style="color: var(--text-color);">For advanced practitioners seeking complete structural mastery, complex alignment adjustments, and deeper breath retention blocks. Refine your edge under elite supervision across high-intensity Vinyasa tracks and therapeutic spinal safety matrices mapped directly to your lifestyle demands.</p>
-          <div class="mt-auto">
-            View Simple, Honest Pricing
-          </div>
+          <a href="#pricing" class="btn btn-primary mt-auto">View Simple, Honest Pricing</a>
         </div>
       </div>
     </div>
@@ -867,7 +871,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- SECTION 8 — PRICING -->
-<section class="zuga-section" style="background-color: var(--secondary-color);">
+<section id="pricing" class="zuga-section" style="background-color: var(--secondary-color);">
   <div class="container">
     <h2 class="display-4 text-center mb-5">Simple, Honest Pricing</h2>
     <div class="row justify-content-center">
@@ -875,11 +879,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="col-md-5 mb-4">
         <div class="pricing-card" style="height: 100%;">
           <h3 class="display-5">Group Yoga</h3>
-          <div class="price-value">Custom Pricing</div>
+          <div class="price-value">₹2,500 <span style="font-size:0.8rem; font-weight:normal">/ month</span></div>
+          <p class="display-7 mb-3">60-min live classes · Mon-Fri</p>
           <ul class="display-7 mb-4" style="list-style: none; padding: 0; line-height: 1.8;">
             <li>✅ 20 live classes/mo</li>
             <li>✅ 1 timezone slot</li>
-            <li>✅ Hatha, Vinyasa or Meditation</li>
+            <li>✅ Hatha, Vinyasa, Restorative & Strength and Conditioning</li>
             <li>✅ Community WhatsApp group</li>
           </ul>
           <div class="mt-auto">
@@ -891,10 +896,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="col-md-5 mb-4">
         <div class="pricing-card" style="border: 2px solid var(--teal); height: 100%;">
           <h3 class="display-5">1-on-1 Private Yoga</h3>
-          <div class="price-value">Custom Pricing</div>
+          <div class="price-value">From ₹10,000 <span style="font-size:0.8rem; font-weight:normal">/ month</span></div>
+          <p class="display-7 mb-3">Personal Training rates apply</p>
           <ul class="display-7 mb-4" style="list-style: none; padding: 0; line-height: 1.8;">
-            <li>✅ Premium Tier A: 3 sessions/week</li>
-            <li>✅ Elite Tier B: Custom Pricing (5 sessions/week)</li>
             <li>✅ Tailored specifically to your body & goals</li>
             <li>✅ Your preferred time slot</li>
           </ul>
@@ -979,30 +983,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="form-group">
           <label for="name">Full Name *</label>
-          <input type="text" id="name" name="name" placeholder="Your full name" required />
+          <input type="text" id="name" name="name" placeholder="Your full name" maxlength="100" required />
           <span class="field-error">Please enter your name</span>
         </div>
 
         <div class="form-group">
           <label for="email">Email Address *</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          <input type="email" id="email" name="email" placeholder="your@email.com" maxlength="254" required />
           <span class="field-error">Please enter a valid email</span>
         </div>
 
         <div class="form-group">
           <label for="country">Country *</label>
-          <input type="text" id="country" name="country" placeholder="Your country" required />
+          <input type="text" id="country" name="country" placeholder="Your country" maxlength="100" required />
           <span class="field-error">Please enter your country</span>
         </div>
 
         <div class="form-group">
           <label for="phone">WhatsApp Number *</label>
-          <input type="tel" id="phone" name="phone" placeholder="+91 or international" required />
+          <input type="tel" id="phone" name="phone" placeholder="+91 or international" maxlength="25" required />
           <span class="field-error">Please enter your phone number</span>
         </div>
         <div class="form-group">
           <label for="preferred-time-for-call">Preferred Time *</label>
-          <input type="text" id="preferred-time-for-call" name="preferred_time_for_call" placeholder="e.g., Morning, after 5pm" required />
+          <input type="text" id="preferred-time-for-call" name="preferred_time_for_call" placeholder="e.g., Morning, after 5pm" maxlength="100" required />
           <span class="field-error">Please enter your preferred time</span>
         </div>
 
@@ -1183,6 +1187,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
 
+      form.querySelectorAll('input[maxlength], textarea[maxlength]').forEach(function(field) {
+        const maxLength = Number(field.getAttribute('maxlength'));
+        field.value = field.value.trim().slice(0, maxLength);
+      });
+
       // Validate required fields
       let valid = true;
       form.querySelectorAll('[required]').forEach(function(field) {
@@ -1193,7 +1202,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           field.classList.remove('field-invalid');
         }
       });
-      if (!valid) return;
+      if (!valid || !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
       // Loading state
       const btn = form.querySelector('button[type="submit"]');
@@ -1236,6 +1248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Clear error highlight on input
     form.querySelectorAll('input, select, textarea').forEach(function(el) {
       el.addEventListener('input', function() {
+        if (el.maxLength > 0) el.value = el.value.slice(0, el.maxLength);
         el.classList.remove('field-invalid');
       });
     });
