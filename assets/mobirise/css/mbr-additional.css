@@ -2275,3 +2275,70 @@ a {
   color: #ffffff;
 }
 @media (min-width: 1400px) { .container { max-width: 1440px !important; } }
+
+/* Zuga shared theme consistency */
+:root {
+  --zuga-teal: #0b6e6e;
+  --zuga-orange: #e8690a;
+  --zuga-ink: #1a1a1a;
+  --zuga-muted: #666666;
+  --zuga-surface: #ffffff;
+  --zuga-radius: 1.25rem;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--zuga-ink);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.container,
+.container-fluid {
+  min-width: 0;
+}
+
+.row {
+  min-width: 0;
+}
+
+.pricing-card,
+.card {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .container,
+  .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .display-1,
+  .display-2,
+  .display-3,
+  .display-4 {
+    overflow-wrap: anywhere;
+  }
+
+  .pricing-card,
+  .card {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-outline-primary {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
