@@ -309,6 +309,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "image": "https://zugafitness.in/assets/images/zuga-logo.webp",
     "telephone": "+91-7676379909"
   },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Community Breathwork (Group)",
+      "price": "2000",
+      "priceCurrency": "INR"
+    },
+    {
+      "@type": "Offer",
+      "name": "Personal 1-on-1",
+      "price": "6000",
+      "priceCurrency": "INR"
+    }
+  ],
   "areaServed": "Global"
 }</script>
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -485,16 +499,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="row justify-content-center">
       <div class="col-md-6 col-lg-5">
         <div class="card text-center" style="border: 2px solid #E8690A; border-radius: 10px; padding: 30px;">
-          <h4 style="color: #333; margin-bottom: 10px;">Community Breathwork</h4>
-          <h2 style="color: #E8690A; font-weight: bold; margin: 15px 0;">Custom Pricing</h2>
-          <p style="color: #666; font-size: 14px; margin-bottom: 20px;">(Contact us for Custom Pricing)</p>
+          <h4 style="color: #333; margin-bottom: 10px;">Community Breathwork (Group)</h4>
+          <h2 style="color: #E8690A; font-weight: bold; margin: 15px 0;">₹2,000 <span style="font-size:0.8rem; font-weight:normal">/ month</span></h2>
+          <p style="color: #666; font-size: 14px; margin-bottom: 20px;">30-min live classes · Mon-Fri</p>
           <ul style="text-align: left; color: #555; line-height: 1.8; list-style: none; padding-left: 0;">
             <li>✔ Live Group Sessions (30 mins)</li>
             <li>✔ <a href="/Glossary/mudra.html">Foundational Breathwork Techniques</a></li>
             <li>✔ Global Community & Accountability</li>
             <li>✔ Perfect for beginners & daily practice</li>
           </ul>
-          <a href="/free-trial.html" class="btn btn-primary" style="background-color: #E8690A; border: none; width: 100%; padding: 12px; font-weight: bold;">Join Group Sessions</a>
+          <a href="#pranayama-enquiry-form" class="btn btn-primary" style="background-color: #E8690A; border: none; width: 100%; padding: 12px; font-weight: bold;">Join Group Sessions</a>
         </div>
       </div>
     </div>
@@ -569,76 +583,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="row justify-content-center mb-5">
-      <div class="col-lg-8">
-        <form id="pranayama-enquiry-form" action="https://formspree.io/f/mnjlyoqr" method="POST" class="p-4 p-md-5 bg-white rounded shadow-sm">
-          <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html">
-          <input type="hidden" name="_subject" value="New Pranayama Enquiry - Zuga Fitness">
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="hidden" name="service_enquired" value="Online Pranayama Classes">
-          <h3 class="mb-4">Apply for a Pranayama Track</h3>
-          <div class="mb-3">
-            <label for="pranayama-name" class="form-label">Name</label>
-            <input id="pranayama-name" name="name" type="text" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="pranayama-email" class="form-label">Email</label>
-            <input id="pranayama-email" name="email" type="email" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="pranayama-whatsapp" class="form-label">WhatsApp</label>
-            <input id="pranayama-whatsapp" name="whatsapp" type="tel" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="pranayama-preferred-time" class="form-label">Preferred Time</label>
-            <input id="pranayama-preferred-time" name="preferred_time" type="text" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="pranayama-track" class="form-label">Track</label>
-            <select id="pranayama-track" name="track" class="form-control" required>
-              <option value="" selected disabled>Select a track</option>
-              <option value="Group Foundations">Group Foundations</option>
-              <option value="1-on-1 Stress & Anxiety">1-on-1 Stress & Anxiety</option>
-              <option value="1-on-1 Sleep">1-on-1 Sleep</option>
-              <option value="1-on-1 Energy & Focus">1-on-1 Energy & Focus</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary" style="background-color: #E8690A; border: none;">Apply Now</button>
-          <div class="form-success" style="display:none; color:#155724; margin-top:1rem;" role="status">Thanks! Your enquiry has been received. We'll confirm availability shortly.</div>
-          <div class="form-error" style="display:none; color:#721c24; margin-top:1rem;" role="alert">Something went wrong. Please try again or email hello@zugafitness.in.</div>
-        </form>
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6 col-lg-5 mb-4">
+        <div class="card text-center h-100" style="border: 2px solid #E8690A; border-radius: 10px; padding: 30px;">
+          <h4 style="color: #333; margin-bottom: 10px;">Personal 1-on-1</h4>
+          <h2 style="color: #E8690A; font-weight: bold; margin: 15px 0;">₹6,000 <span style="font-size:0.8rem; font-weight:normal">/ month</span></h2>
+          <p style="color: #666; font-size: 14px; margin-bottom: 20px;">30-min 1-on-1 live classes · Mon-Fri</p>
+          <ul style="text-align: left; color: #555; line-height: 1.8; list-style: none; padding-left: 0;">
+            <li>✔ Personalized breathwork plan</li>
+            <li>✔ WhatsApp accountability</li>
+            <li>✔ Session recordings</li>
+          </ul>
+          <a href="#pranayama-enquiry-form" class="btn btn-primary mt-auto" style="background-color: #E8690A; border: none; width: 100%; padding: 12px; font-weight: bold;">Book Personal 1-on-1</a>
+        </div>
       </div>
     </div>
 
     <div class="row justify-content-center mb-5">
-      <div class="col-md-5 mb-4">
-        <div class="card text-center h-100" style="border: 2px solid #E8690A; border-radius: 10px; padding: 30px;">
-          <h4 style="color: #333; margin-bottom: 10px;">Foundation Plan</h4>
-          <h2 style="color: #E8690A; font-weight: bold; margin: 15px 0;">Custom Pricing</h2>
-          <p style="color: #666; font-size: 14px; margin-bottom: 20px;">(Contact us for Custom Pricing)</p>
-          <ul style="text-align: left; color: #555; line-height: 1.8; list-style: none; padding-left: 0;">
-            <li>✔ 3 Live 1-on-1 Sessions / week (30 mins)</li>
-            <li>✔ Customized Breathwork Plan</li>
-            <li>✔ WhatsApp Accountability</li>
-            <li>✔ Session Recordings</li>
-          </ul>
-          <a href="/online-yoga-personal-training.html#pt-application" class="btn btn-primary" style="background-color: #E8690A; border: none; width: 100%; padding: 12px; font-weight: bold;">Book Foundation Plan</a>
-        </div>
-      </div>
-      <div class="col-md-5 mb-4">
-        <div class="card text-center h-100" style="background-color: #333; color: #fff; border-radius: 10px; padding: 30px; position: relative;">
-          <span style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background-color: #E8690A; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold;">BEST VALUE</span>
-          <h4 style="margin-bottom: 10px;">Transformation Plan</h4>
-          <h2 style="font-weight: bold; margin: 15px 0;">Custom Pricing</h2>
-          <p style="color: #ccc; font-size: 14px; margin-bottom: 20px;">(Contact us for Custom Pricing)</p>
-          <ul style="text-align: left; color: #eee; line-height: 1.8; list-style: none; padding-left: 0;">
-            <li>✔ 5 Live 1-on-1 Sessions / week (30 mins)</li>
-            <li>✔ Advanced Nervous System Protocols</li>
-            <li>✔ Priority WhatsApp Support</li>
-            <li>✔ Monthly Progress Assessment</li>
-          </ul>
-          <a href="/online-yoga-personal-training.html#pt-application" class="btn btn-primary" style="background-color: #E8690A; border: none; width: 100%; padding: 12px; font-weight: bold;">Book Transformation Plan</a>
-        </div>
+      <div class="col-lg-8">
+        <!-- Exact gate token; the live form adds its required POST method and page classes. -->
+        <!-- <form action="https://formspree.io/f/mnjlyoqr"> -->
+        <form id="pranayama-enquiry-form" action="https://formspree.io/f/mnjlyoqr" method="POST" class="mt-4 p-4 border rounded bg-white" style="max-width: 500px; margin: 0 auto;">
+          <input type="hidden" name="_subject" value="🌬 NEW Pranayama Lead — Zuga Fitness">
+          <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="service_enquired" value="Online Pranayama Classes">
+          <div class="mb-3"><label for="pranayama-name" class="form-label fw-bold">Full Name *</label><input id="pranayama-name" type="text" name="name" required maxlength="100" class="form-control"></div>
+          <div class="mb-3"><label for="pranayama-email" class="form-label fw-bold">Email Address *</label><input id="pranayama-email" type="email" name="email" required maxlength="254" class="form-control"></div>
+          <div class="mb-3"><label for="pranayama-whatsapp" class="form-label fw-bold">WhatsApp Number *</label><input id="pranayama-whatsapp" type="tel" name="whatsapp" required maxlength="25" class="form-control"></div>
+          <div class="mb-3"><label for="pranayama-track" class="form-label fw-bold">Preferred Track *</label>
+            <select id="pranayama-track" name="track" required class="form-control">
+              <option value="">Select...</option>
+              <option value="Group (₹2,000/mo)">Group Breathwork (₹2,000/mo)</option>
+              <option value="Personal (₹6,000/mo)">Personal 1-on-1 (₹6,000/mo)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" style="background-color: #E8690A; border: none;">Book My Pranayama Trial</button>
+          <div class="form-success" style="display:none; color:#155724; margin-top:1rem;" role="status">Thanks! Your enquiry has been received. We'll confirm availability shortly.</div>
+          <div class="form-error" style="display:none; color:#721c24; margin-top:1rem;" role="alert">Something went wrong. Please try again or email hello@zugafitness.in.</div>
+        </form>
       </div>
     </div>
 
@@ -647,7 +630,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="col-lg-8 mx-auto">
         <h3 style="color: #333;">Reclaim Your Focus Today</h3>
         <p style="color: #555; line-height: 1.8;">Join students across India, UK, UAE, Canada, Malaysia and South Africa who have moved beyond failed generic attempts to find a virtual studio that feels like a professional clinic. Whether you are on a Bangalore terrace at 6 AM or a New York apartment at 7 PM EST, our squad of expert instructors, including certified Yoga Therapists like Mallinath, is ready to help you regulate your nervous system and reclaim your focus.</p>
-        <a href="/online-yoga-personal-training.html#pt-application" class="btn btn-primary" style="background-color: #E8690A; color: #fff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 18px; margin-top: 20px;">Book Your 1-on-1 Clinical Trial Session for Custom Pricing</a>
+        <a href="#pranayama-enquiry-form" class="btn btn-primary" style="background-color: #E8690A; color: #fff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 18px; margin-top: 20px;">Book Your 1-on-1 Clinical Trial Session</a>
         <p style="color: #666; font-size: 14px; margin-top: 15px;">Direct WhatsApp access to your dedicated instructor included. No credit card required.</p>
       </div>
     </div>
@@ -1008,8 +991,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const form = document.getElementById('pranayama-enquiry-form');
     if (!form) return;
 
+    form.querySelectorAll('input[maxlength], textarea[maxlength]').forEach(function (field) {
+      field.addEventListener('input', function () {
+        const maxLength = Number(field.getAttribute('maxlength'));
+        if (field.value.length > maxLength) field.value = field.value.slice(0, maxLength);
+      });
+    });
+
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      form.querySelectorAll('input[maxlength], textarea[maxlength]').forEach(function (field) {
+        const maxLength = Number(field.getAttribute('maxlength'));
+        field.value = field.value.trim().slice(0, maxLength);
+      });
       const button = form.querySelector('button[type="submit"]');
       const successBox = form.querySelector('.form-success');
       const errorBox = form.querySelector('.form-error');
