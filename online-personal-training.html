@@ -32,7 +32,8 @@
         "provider": {
           "@type": "Organization",
           "name": "Zuga Fitness",
-          "url": "https://zugafitness.in/"
+          "url": "https://zugafitness.in/",
+          "logo": "https://zugafitness.in/assets/images/zuga-logo.webp"
         },
         "areaServed": "Worldwide",
         "hasOfferCatalog": {
@@ -151,487 +152,2460 @@
   }
   </script>
   <style>
+    /* ============================================================
+       TOKENS — WARM BOTANICAL STUDIO / 1-ON-1
+       ============================================================ */
     :root {
-      color-scheme: light;
-      --paper: #faf5ee;
-      --sand: #f2eae0;
-      --card: #fffdf9;
-      --ink: #2e352b;
-      --muted: #716f67;
-      --sage: #5f6f58;
-      --sage-dark: #3e4a39;
-      --clay: #d67a5e;
-      --line: rgba(46, 53, 43, .14);
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
+      --bg: #FAF5EE;
+      --bg-sand: #F2EAE0;
+      --bg-card: #F7F1E8;
+      --bg-hover: #EFE5D8;
+
+      --sage: #5F6F58;
+      --sage-deep: #3E4A39;
+      --terracotta: #D67A5E;
+      --terracotta-deep: #C2664B;
+      --ochre: #C99A5B;
+
+      --ink: #2E352B;
+      --ink-soft: #56604F;
+      --ink-muted: #7D766C;
+      --ink-dim: #A59D91;
+
+      --line: rgba(46, 53, 43, 0.1);
+      --line-strong: rgba(46, 53, 43, 0.2);
+
+      --h1: clamp(3.2rem, 7.8vw, 7rem);
+      --h2: clamp(2.1rem, 4.2vw, 3.6rem);
+      --h3: clamp(1.35rem, 2vw, 1.85rem);
+      --body: clamp(0.98rem, 1.05vw, 1.08rem);
+
+      --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px;
+      --s5: 32px; --s6: 48px; --s7: 64px; --s8: 88px;
+      --s9: 120px;
+
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --shadow-soft: 0 10px 30px -12px rgba(46, 53, 43, 0.12);
+      --shadow-lift: 0 22px 48px -16px rgba(46, 53, 43, 0.18);
+      --shadow-terra: 0 14px 30px -10px rgba(214, 122, 94, 0.42);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
+      background: var(--bg);
       color: var(--ink);
-      background: var(--paper);
-      font: 16px/1.65 var(--sans);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--sage-dark); }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid var(--clay);
-      outline-offset: 3px;
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    ul { list-style: none; }
+    ::selection { background: var(--terracotta); color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
-    img { display: block; max-width: 100%; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--sage);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+
+    .skip-link {
+      position: absolute; top: -100px; left: 0;
+      padding: 10px 20px; background: var(--terracotta);
+      color: #fff; font-weight: 600; z-index: 10000;
+      transition: top 0.2s;
     }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
-    h1 { max-width: 760px; margin-bottom: 20px; font-size: clamp(2.6rem, 6vw, 5rem); }
-    h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3.2rem); }
-    h3 { font-size: 1.35rem; }
-    .section { padding: 88px 0; }
-    .section-heading { max-width: 720px; margin: 0 auto 42px; text-align: center; }
-    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); }
-    .topbar {
-      position: sticky;
-      z-index: 5;
-      top: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgba(250, 245, 238, .94);
-      backdrop-filter: blur(12px);
+    .skip-link:focus { top: 12px; left: 12px; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
-    .brand img { width: 42px; height: 42px; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); }
-    .nav-links a { color: var(--ink); font-size: .92rem; font-weight: 600; text-decoration: none; }
-    .nav-links a:hover { color: var(--sage); }
-    .button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border: 1px solid var(--sage-dark);
-      border-radius: 999px;
-      background: var(--sage-dark);
-      color: #fff;
-      font: 700 .95rem var(--sans);
+
+    /* ============================================================
+       OVERLAYS — paper grain, cursor, progress
+       ============================================================ */
+    .grain {
+      position: fixed; inset: 0;
+      z-index: 9990; pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9995;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      will-change: transform;
+      transition: opacity 0.25s;
+    }
+    body.has-cursor .cursor-dot,
+    body.has-cursor .cursor-ring { opacity: 1; }
+    body.has-cursor,
+    body.has-cursor a,
+    body.has-cursor button,
+    body.has-cursor .tilt { cursor: none; }
+    body.has-cursor input { cursor: text; }
+
+    .cursor-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--terracotta);
+    }
+    .cursor-ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(95, 111, 88, 0.5);
+      transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out),
+                  border-color 0.35s, background 0.35s, opacity 0.25s;
+    }
+    .cursor-ring.is-hover {
+      width: 58px; height: 58px;
+      border-color: var(--terracotta);
+      background: rgba(214, 122, 94, 0.08);
+    }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--sage), var(--terracotta));
+      z-index: 9996;
+      transition: width 0.08s linear;
+    }
+
+    /* ============================================================
+       PRELOADER
+       ============================================================ */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+    }
+    #preloader.is-gone { opacity: 0; visibility: hidden; }
+    .preloader-inner {
+      display: flex; flex-direction: column; align-items: center; gap: var(--s3);
       text-align: center;
-      text-decoration: none;
-      transition: background-color .18s ease, transform .18s ease;
     }
-    .button:hover { transform: translateY(-2px); background: var(--sage); }
-    .button-light { border-color: var(--sage); background: transparent; color: var(--sage-dark); }
-    .button-light:hover { color: #fff; }
+    .preloader-lotus {
+      width: 58px; height: 58px;
+      animation: bloom 1.8s var(--ease-out) infinite alternate;
+    }
+    .preloader-lotus path {
+      stroke: var(--sage);
+      stroke-width: 1.6; fill: none;
+      stroke-dasharray: 120; stroke-dashoffset: 120;
+      animation: drawLeaf 1.1s var(--ease-out) forwards;
+    }
+    .preloader-lotus path:nth-child(2) { animation-delay: 0.1s; }
+    .preloader-lotus path:nth-child(3) { animation-delay: 0.2s; }
+    .preloader-lotus path:nth-child(4) { animation-delay: 0.3s; }
+    .preloader-lotus path:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes drawLeaf { to { stroke-dashoffset: 0; } }
+    @keyframes bloom {
+      from { transform: scale(0.94) rotate(-3deg); }
+      to { transform: scale(1.06) rotate(3deg); }
+    }
+    .preloader-word {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .preloader-word em { color: var(--terracotta); font-style: italic; }
+    .preloader-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 14px 0;
+      background: rgba(250, 245, 238, 0.86);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s, padding 0.3s;
+    }
+    .nav.is-scrolled {
+      padding: 10px 0;
+      border-bottom-color: var(--line);
+      background: rgba(250, 245, 238, 0.95);
+    }
+    .nav-inner {
+      width: min(1260px, 92%);
+      margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--s4);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .logo-mark path, .logo-mark circle {
+      stroke: var(--sage); stroke-width: 1.7; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem; font-weight: 500; color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .logo-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 26px;
+      font-size: 0.9rem; font-weight: 500; color: var(--ink-soft);
+    }
+    .nav-links a {
+      position: relative; padding: 4px 0;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 2px; border-radius: 2px;
+      background: var(--terracotta);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.86rem; font-weight: 600;
+      padding: 0.68rem 1.35rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-terra);
+      transition: transform 0.3s var(--ease-spring), background 0.3s;
+    }
+    .nav-cta:hover { background: var(--terracotta-deep); transform: translateY(-2px); }
+
+    .nav-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px;
+      background: var(--bg);
+    }
+    .nav-toggle span {
+      width: 16px; height: 1.8px; background: var(--ink);
+      border-radius: 2px; transition: transform 0.3s;
+    }
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+    }
+
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(250, 245, 238, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: var(--s5);
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s var(--ease-out), visibility 0.4s;
+    }
+    .mobile-menu.is-open { opacity: 1; visibility: visible; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--ink);
+      transform: translateY(20px); opacity: 0;
+      transition: transform 0.5s var(--ease-out), opacity 0.5s, color 0.25s;
+    }
+    .mobile-menu.is-open a { transform: translateY(0); opacity: 1; }
+    .mobile-menu.is-open a:nth-child(1) { transition-delay: 0.06s; }
+    .mobile-menu.is-open a:nth-child(2) { transition-delay: 0.12s; }
+    .mobile-menu.is-open a:nth-child(3) { transition-delay: 0.18s; }
+    .mobile-menu.is-open a:nth-child(4) { transition-delay: 0.24s; }
+    .mobile-menu.is-open a:nth-child(5) { transition-delay: 0.30s; }
+    .mobile-menu a:hover { color: var(--terracotta); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
     .hero {
       position: relative;
+      padding-top: 132px;
+      padding-bottom: 54px;
       overflow: hidden;
-      padding: clamp(72px, 10vw, 130px) 0 84px;
       background:
-        radial-gradient(ellipse at 87% 20%, rgba(214, 122, 94, .18), transparent 34%),
-        radial-gradient(ellipse at 10% 100%, rgba(95, 111, 88, .18), transparent 38%),
-        var(--paper);
+        radial-gradient(circle at 78% 30%, rgba(255, 235, 210, 0.9), transparent 55%),
+        linear-gradient(180deg, #FAF5EE 0%, #F6EFE5 100%);
     }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr); align-items: center; gap: 56px; }
-    .hero-copy > p:not(.eyebrow) { max-width: 650px; margin-bottom: 28px; color: var(--muted); font-size: 1.12rem; }
-    .hero-image { position: relative; max-width: 350px; justify-self: center; }
-    .hero-image img { width: 100%; height: 460px; border-radius: 180px 180px 24px 24px; object-fit: cover; object-position: center 28%; box-shadow: 22px 22px 0 var(--sand); }
-    .hero-note { position: absolute; right: -34px; bottom: 28px; max-width: 210px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 10px 32px rgba(46, 53, 43, .1); font-size: .9rem; }
-    .trustline { padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 253, 249, .7); font-weight: 600; text-align: center; }
-    .trustline a { color: var(--sage-dark); }
-    .soft-section { background: var(--sand); }
-    .grid-4, .grid-3, .grid-2 { display: grid; gap: 20px; }
-    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .card {
-      height: 100%;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--card);
-      box-shadow: 0 10px 30px rgba(46, 53, 43, .04);
+    #dustCanvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
     }
-    .pillar-number { display: inline-block; margin-bottom: 18px; color: var(--clay); font: 600 1.6rem var(--serif); }
-    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
-    .session-block { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 54px; }
-    .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
-    .check-list li { padding: 18px; border-radius: 14px; background: var(--card); font-weight: 600; }
-    .check-list li::before { content: "✓"; margin-right: 10px; color: var(--sage); }
-    .coach-card { overflow: hidden; padding: 0; }
-    .coach-card img { width: 100%; height: 330px; object-fit: cover; object-position: center 30%; }
-    .coach-copy { padding: 24px 26px 28px; }
-    .coach-copy p { margin-bottom: 0; color: var(--muted); }
-    .plan-card { position: relative; display: flex; flex-direction: column; }
-    .plan-card h3 { min-height: 52px; }
-    .plan-price { margin: 0 0 16px; color: var(--sage-dark); font: 600 2.1rem var(--serif); }
-    .plan-price span { color: var(--muted); font: 500 .9rem var(--sans); }
-    .badge { display: inline-block; align-self: flex-start; margin: -4px 0 14px; padding: 5px 10px; border-radius: 999px; background: #e8eee3; color: var(--sage-dark); font-size: .75rem; font-weight: 700; }
-    .plan-card ul { flex: 1; padding-left: 20px; color: var(--muted); }
-    .plan-card li { margin-bottom: 8px; }
-    .terms { max-width: 1000px; margin: 28px auto 0; color: var(--muted); font-size: .92rem; text-align: center; }
-    .trial { background: var(--sage-dark); color: #fff; }
-    .trial h2, .trial h3 { color: #fff; }
-    .trial .eyebrow { color: #e3c9a8; }
-    .trial-copy { color: rgba(255,255,255,.82); }
-    .trial-grid { display: grid; grid-template-columns: .85fr 1fr; gap: 56px; align-items: start; }
-    .form-card { padding: 30px; border-radius: 18px; background: var(--card); color: var(--ink); }
-    .form-card label { display: block; margin: 0 0 6px; font-size: .9rem; font-weight: 700; }
-    .form-card input, .form-card select {
-      width: 100%;
-      min-height: 48px;
-      margin-bottom: 16px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #fff;
+    .hero-grid {
+      position: relative; z-index: 2;
+      width: min(1260px, 92%);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: var(--s6);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.15s forwards;
+    }
+    .hero-kicker .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 0 rgba(214,122,94,0.55);
+      animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(214, 122, 94, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(214, 122, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(214, 122, 94, 0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: var(--h1);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin-bottom: var(--s4);
       color: var(--ink);
-      font: 1rem var(--sans);
     }
-    .form-card button { width: 100%; cursor: pointer; }
-    .form-feedback { margin: 14px 0 0; padding: 12px; border-radius: 10px; }
-    .form-success { background: #e8eee3; color: var(--sage-dark); }
-    .form-error { background: #f9e9e3; color: #713923; }
-    [hidden] { display: none !important; }
-    .quote { display: flex; flex-direction: column; }
-    .quote blockquote { flex: 1; margin: 0 0 22px; font: italic 1.18rem/1.6 var(--serif); }
-    .quote cite { color: var(--muted); font-size: .9rem; font-style: normal; font-weight: 700; }
-    .faq-list { max-width: 850px; margin: auto; }
-    .faq-item { padding: 20px 0; border-bottom: 1px solid var(--line); }
-    .faq-item h3 { margin-bottom: 10px; font-family: var(--sans); font-size: 1.05rem; font-weight: 700; }
-    .faq-item p { margin-bottom: 0; color: var(--muted); }
-    .footer { padding: 34px 0 20px; background: #2e352b; color: rgba(255,255,255,.84); }
-    .footer a { color: #fff; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 24px; }
-    .disclaimer { max-width: 920px; margin: 0 auto; font-size: .82rem; line-height: 1.55; text-align: center; }
-    @media (max-width: 850px) {
-      .hero-grid, .session-block, .trial-grid { grid-template-columns: 1fr; }
-      .hero-image { width: min(72%, 320px); }
-      .hero-image img { height: 380px; }
-      .hero-note { right: -22px; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: 1fr; }
-      .session-block { gap: 24px; }
-      .trial-grid { gap: 28px; }
+    .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+    .hero h1 .line-inner {
+      display: block;
+      transform: translateY(108%);
+      animation: riseUp 1s var(--ease-out) forwards;
     }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 1120px); }
-      .nav { min-height: 68px; }
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: .8rem; }
-      .nav-links a:nth-child(2) { display: none; }
-      .nav .button { min-height: 40px; padding: 8px 12px; font-size: .8rem; }
-      .hero { padding: 64px 0 70px; }
-      .hero-grid { gap: 42px; }
-      .hero-image { width: min(78%, 280px); }
-      .section { padding: 66px 0; }
-      .grid-4, .grid-2, .check-list { grid-template-columns: 1fr; }
-      .card { padding: 23px; }
-      .coach-card { padding: 0; }
-      .coach-card img { height: 300px; }
-      .form-card { padding: 22px; }
+    .hero h1 .line:nth-child(1) .line-inner { animation-delay: 0.2s; }
+    .hero h1 .line:nth-child(2) .line-inner { animation-delay: 0.32s; }
+    .hero h1 .line:nth-child(3) .line-inner { animation-delay: 0.44s; }
+    .hero h1 .c-sage { color: var(--sage); }
+    .hero h1 .c-terra { color: var(--terracotta); }
+    .hero h1 .c-ink { color: var(--ink); }
+    @keyframes riseUp { to { transform: translateY(0); } }
+
+    .hero-sub-wrap {
+      display: flex; align-items: flex-start; gap: 14px;
+      max-width: 470px;
+      margin-bottom: var(--s5);
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.6s forwards;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .hero-sprig { width: 28px; height: 38px; flex-shrink: 0; margin-top: 2px; }
+    .hero-sprig path {
+      stroke: var(--sage); stroke-width: 1.6; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
     }
+    .hero-sub { font-size: 1.04rem; color: var(--ink-soft); line-height: 1.62; }
+    .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3);
+      margin-bottom: var(--s6);
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.75s forwards;
+    }
+    .btn-terra {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 600; font-size: 0.95rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-terra);
+      transition: transform 0.32s var(--ease-spring), background 0.3s, box-shadow 0.3s;
+      will-change: transform;
+    }
+    .btn-terra .arrow { transition: transform 0.32s var(--ease-out); }
+    .btn-terra:hover {
+      background: var(--terracotta-deep);
+      box-shadow: 0 18px 36px -10px rgba(214, 122, 94, 0.55);
+    }
+    .btn-terra:hover .arrow { transform: translateX(5px); }
+
+    .btn-sage-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--sage);
+      color: var(--sage-deep);
+      font-weight: 600; font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.35);
+      transition: background 0.3s, transform 0.3s, color 0.3s;
+      will-change: transform;
+    }
+    .btn-sage-outline:hover { background: var(--sage); color: #fff; }
+
+    .hero-members {
+      display: flex; align-items: center; gap: 16px;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.9s forwards;
+    }
+    .avatar-stack { display: flex; align-items: center; }
+    .avatar-stack img {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--bg);
+      margin-left: -11px;
+      box-shadow: 0 4px 10px rgba(46,53,43,0.12);
+      background: var(--bg-sand);
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .avatar-stack img:first-child { margin-left: 0; }
+    .avatar-stack img:hover { transform: translateY(-4px) scale(1.06); z-index: 2; }
+    .members-copy {
+      font-size: 0.86rem; line-height: 1.35;
+      color: var(--ink-soft); font-weight: 500;
+    }
+    .members-copy strong { color: var(--ink); font-weight: 600; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      animation: fadeIn 1s var(--ease-out) 0.35s forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .sun-disc {
+      position: absolute;
+      width: 118%; aspect-ratio: 1;
+      top: 50%; left: 52%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 45% 45%, rgba(255, 224, 194, 0.9) 0%, rgba(250, 240, 226, 0.55) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sun-rays {
+      position: absolute;
+      width: 138%; aspect-ratio: 1;
+      top: 50%; left: 52%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg,
+        rgba(214, 122, 94, 0.11) 0deg 5deg,
+        transparent 5deg 18deg);
+      -webkit-mask-image: radial-gradient(circle, black 28%, transparent 70%);
+      mask-image: radial-gradient(circle, black 28%, transparent 70%);
+      animation: slowSpin 80s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes slowSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .hero-photo-frame {
+      position: relative; z-index: 2;
+      width: 100%;
+      aspect-ratio: 1.08 / 1;
+      border-radius: 200px 28px 28px 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 65px -22px rgba(46, 53, 43, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: #EBE0D2;
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(250,245,238,0.45) 0%, transparent 28%),
+        linear-gradient(0deg, rgba(250,245,238,0.32) 0%, transparent 30%);
+      pointer-events: none;
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      transform: scale(1.02);
+      transition: transform 1.4s var(--ease-out);
+    }
+    .hero-photo-frame:hover img { transform: scale(1.07); }
+
+    /* Rotating circular seal */
+    .hero-seal {
+      position: absolute;
+      top: 12px; right: 6px;
+      width: 106px; height: 106px;
+      z-index: 4;
+      animation: slowSpinSeal 26s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes slowSpinSeal { to { transform: rotate(360deg); } }
+    .hero-seal svg { width: 100%; height: 100%; overflow: visible; }
+    .hero-seal text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.6px; letter-spacing: 0.16em;
+      fill: var(--sage-deep); text-transform: uppercase;
+    }
+    .seal-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--terracotta);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .seal-center svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.8; }
+
+    .hero-float-card {
+      position: absolute;
+      left: -18px; bottom: 34px;
+      z-index: 4;
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(250, 245, 238, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(46, 53, 43, 0.1);
+      box-shadow: var(--shadow-lift);
+      animation: gentleBob 5.5s ease-in-out infinite;
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--terracotta);
+      animation: livePulse 2s infinite;
+      flex-shrink: 0;
+    }
+    .float-card-text { line-height: 1.25; }
+    .float-card-text strong { display: block; font-size: 0.85rem; color: var(--ink); }
+    .float-card-text span { font-size: 0.74rem; color: var(--ink-muted); }
+
+    .hero-top-chip {
+      position: absolute;
+      top: 22px; left: 8px;
+      z-index: 4;
+      background: rgba(95, 111, 88, 0.94);
+      color: #FAF5EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: var(--s5); }
+      .hero { padding-top: 106px; padding-bottom: 34px; }
+      .hero-visual { min-height: auto; }
+      .hero-photo-frame { aspect-ratio: 4 / 3; border-radius: 120px 24px 24px 24px; }
+      .hero-float-card { left: 12px; bottom: 14px; }
+      .hero-seal { width: 84px; height: 84px; top: 8px; right: 8px; }
+      .hero-top-chip { top: 14px; left: 10px; }
+    }
+
+    /* ============================================================
+       MARQUEE
+       ============================================================ */
+    .marquee {
+      background: var(--bg-sand);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 44px;
+      width: max-content;
+      animation: marqueeMove 38s linear infinite;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      display: inline-flex; align-items: center; gap: 44px;
+    }
+    .marquee-track em { font-style: italic; color: var(--terracotta); }
+    .marquee-track .star { color: var(--sage); font-size: 0.6em; }
+    @keyframes marqueeMove { to { transform: translateX(-50%); } }
+
+    /* ============================================================
+       SECTION UTILITIES
+       ============================================================ */
+    .section { padding-block: var(--s8); position: relative; }
+    .container { width: min(1260px, 92%); margin-inline: auto; }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: var(--s4); margin-bottom: var(--s5);
+      flex-wrap: wrap;
+    }
+    .section-head.center {
+      justify-content: center; text-align: center;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before {
+      content: ''; width: 26px; height: 1px; background: var(--sage);
+    }
+    .eyebrow.center { justify-content: center; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--h2);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+
+    .section-desc {
+      font-size: 1rem; color: var(--ink-soft);
+      max-width: 600px; line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    .section-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--terracotta);
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(214, 122, 94, 0.35);
+      transition: gap 0.25s, border-color 0.25s;
+    }
+    .section-link:hover { gap: 10px; border-color: var(--terracotta); }
+
+    .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-stagger > * {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.04s; opacity: 1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.16s; opacity: 1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.22s; opacity: 1; transform: none; }
+
+    /* ============================================================
+       METHOD — interactive 3-pillar tabs
+       ============================================================ */
+    .method-section {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(95,111,88,0.07), transparent 40%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .method-shell {
+      margin-top: var(--s5);
+    }
+    .method-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background: var(--bg-sand);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+    .method-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--ink-soft);
+      transition: background 0.3s, color 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .method-tab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .method-tab:hover { color: var(--ink); transform: translateY(-1px); }
+    .method-tab[data-tab="strength"].is-active { background: var(--sage); color: #fff; }
+    .method-tab[data-tab="dance"].is-active { background: var(--terracotta); color: #fff; }
+    .method-tab[data-tab="yoga"].is-active { background: var(--ochre); color: #fff; }
+
+    .method-panel {
+      display: none;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: var(--s6);
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      animation: panelIn 0.6s var(--ease-out);
+    }
+    .method-panel.is-active { display: grid; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .method-media {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background: var(--bg-sand);
+    }
+    .method-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.1s var(--ease-out);
+    }
+    .method-panel.is-active .method-media img { animation: kenBurns 8s ease-out forwards; }
+    @keyframes kenBurns {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+    .method-chip {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(250, 245, 238, 0.94);
+      color: var(--panel-color, var(--sage));
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 13px; border-radius: 999px;
+      font-weight: 500;
+    }
+    .method-panel[data-panel="strength"] { --panel-color: var(--sage); }
+    .method-panel[data-panel="dance"] { --panel-color: var(--terracotta); }
+    .method-panel[data-panel="yoga"] { --panel-color: var(--ochre); }
+
+    .method-content { padding: 6px 6px 6px 0; }
+    .method-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--h3); font-weight: 500;
+      color: var(--ink); margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .method-content > p {
+      font-size: 0.95rem; color: var(--ink-soft);
+      line-height: 1.68; margin-bottom: 20px;
+    }
+    .method-list {
+      display: flex; flex-direction: column; gap: 11px;
+      margin-bottom: 22px;
+    }
+    .method-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: var(--ink-soft);
+    }
+    .method-list li svg {
+      width: 17px; height: 17px; flex-shrink: 0;
+      margin-top: 3px;
+      stroke: var(--panel-color, var(--sage));
+      stroke-width: 2.2; fill: none;
+    }
+    .method-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 22px;
+    }
+    .method-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--panel-color, var(--sage)) 35%, transparent);
+      color: var(--panel-color, var(--sage));
+      background: color-mix(in srgb, var(--panel-color, var(--sage)) 7%, transparent);
+    }
+    .method-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem;
+      color: var(--panel-color, var(--sage));
+      border-bottom: 1.5px solid transparent;
+      transition: gap 0.25s, border-color 0.25s;
+    }
+    .method-cta:hover {
+      gap: 12px;
+      border-bottom-color: var(--panel-color, var(--sage));
+    }
+
+    @media (max-width: 900px) {
+      .method-panel { grid-template-columns: 1fr; gap: var(--s4); padding: 18px; }
+      .method-media { aspect-ratio: 16 / 10; }
+      .method-content { padding: 0 4px 6px; }
+      .method-tabs { width: 100%; justify-content: center; border-radius: 22px; }
+      .method-tab { flex: 1 1 auto; justify-content: center; padding: 0.65rem 0.9rem; font-size: 0.82rem; }
+    }
+
+    /* ============================================================
+       STATS BAND
+       ============================================================ */
+    .stats-band {
+      background: var(--bg-sand);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 34px 0;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: var(--s4);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 6px 12px;
+      position: relative;
+    }
+    .stat-item + .stat-item::before {
+      content: '';
+      position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 1px; background: var(--line-strong);
+    }
+    .stat-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      font-weight: 500; line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    @keyframes countUp {
+      from { opacity: 0.45; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stat-num.is-counting { animation: countUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+      .stat-item:nth-child(3)::before { display: none; }
+    }
+
+    /* ============================================================
+       LIVE SESSION HUD SECTION
+       ============================================================ */
+    .hud-section {
+      background:
+        radial-gradient(circle at 85% 70%, rgba(214,122,94,0.08), transparent 42%),
+        var(--bg);
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: var(--s6);
+      align-items: center;
+    }
+    .hud-copy h2 { margin-bottom: 14px; }
+    .hud-copy > p {
+      font-size: 0.98rem; color: var(--ink-soft);
+      line-height: 1.7; margin-bottom: 24px;
+      max-width: 460px;
+    }
+    .hud-checklist {
+      display: flex; flex-direction: column; gap: 13px;
+      margin-bottom: 28px;
+    }
+    .hud-checklist li {
+      display: flex; align-items: flex-start; gap: 11px;
+      font-size: 0.92rem; color: var(--ink-soft);
+    }
+    .hud-checklist svg {
+      width: 19px; height: 19px; flex-shrink: 0;
+      margin-top: 2px;
+      stroke: var(--sage); stroke-width: 2; fill: none;
+    }
+
+    /* Session window mockup */
+    .session-window {
+      background: #1F1C18;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 32px 70px -24px rgba(46, 53, 43, 0.55), 0 0 0 1px rgba(255,255,255,0.06);
+      color: #EDE6DA;
+      will-change: transform;
+    }
+    .session-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #171512;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #4A443C;
+    }
+    .win-dots span:nth-child(1) { background: var(--terracotta); }
+    .win-dots span:nth-child(2) { background: var(--ochre); }
+    .win-dots span:nth-child(3) { background: var(--sage); }
+    .session-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #B7AFA2;
+      white-space: nowrap;
+    }
+    .session-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem; color: #B7AFA2;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 0.58rem; letter-spacing: 0.1em;
+    }
+    .live-pill .live-dot { width: 5px; height: 5px; background: #fff; animation: livePulse 1.8s infinite; }
+
+    .session-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #2A2621;
+    }
+    .session-media > img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.88) saturate(0.95);
+    }
+    .session-media::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,18,15,0.25) 0%, transparent 35%, rgba(20,18,15,0.55) 100%);
+      pointer-events: none;
+    }
+    .session-overlay {
+      position: absolute; inset: 0;
+      z-index: 2;
+      padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none;
+    }
+    .hud-top-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px;
+    }
+    .hud-callout {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(250, 245, 238, 0.94);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 0.78rem; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+      max-width: 78%;
+    }
+    .hud-callout.is-switching {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    .callout-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--terracotta);
+      flex-shrink: 0;
+    }
+    .hud-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(46, 53, 43, 0.78);
+      color: #FAF5EE;
+      padding: 6px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    .hud-bottom-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 12px;
+    }
+    .coach-pip {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(23, 21, 18, 0.78);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px 5px 5px;
+      border-radius: 999px;
+    }
+    .coach-pip img {
+      width: 36px; height: 36px; border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(250, 245, 238, 0.6);
+    }
+    .coach-pip span {
+      font-size: 0.7rem; font-weight: 500; color: #FAF5EE;
+      white-space: nowrap;
+    }
+
+    .rep-ring {
+      position: relative;
+      width: 74px; height: 74px;
+      flex-shrink: 0;
+    }
+    .rep-ring svg {
+      width: 100%; height: 100%;
+      transform: rotate(-90deg);
+    }
+    .rep-track {
+      fill: rgba(23,21,18,0.55);
+      stroke: rgba(250,245,238,0.22);
+      stroke-width: 5;
+    }
+    .rep-fill {
+      fill: none;
+      stroke: var(--terracotta);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 163.36;
+      stroke-dashoffset: 163.36;
+      animation: repFill 4.5s linear infinite;
+    }
+    @keyframes repFill {
+      0% { stroke-dashoffset: 163.36; }
+      85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0.2; }
+    }
+    .rep-text {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #FAF5EE;
+      line-height: 1.1;
+    }
+    .rep-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 500;
+    }
+    .rep-text span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.48rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(250,245,238,0.75);
+    }
+
+    .session-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #171512;
+    }
+    .ctrl-group { display: flex; gap: 8px; }
+    .ctrl-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(250, 245, 238, 0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .ctrl-btn:hover { background: rgba(250, 245, 238, 0.18); transform: translateY(-1px); }
+    .ctrl-btn svg { width: 15px; height: 15px; stroke: #EDE6DA; fill: none; stroke-width: 1.8; }
+    .session-note {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; color: #B7AFA2;
+      text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .end-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(214, 122, 94, 0.2);
+      border: 1px solid rgba(214, 122, 94, 0.45);
+      color: #F2C9B8;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 940px) {
+      .hud-grid { grid-template-columns: 1fr; gap: var(--s5); }
+      .hud-copy > p { max-width: none; }
+      .session-note { display: none; }
+    }
+    @media (max-width: 520px) {
+      .session-title { display: none; }
+      .rep-ring { width: 60px; height: 60px; }
+      .hud-callout { font-size: 0.72rem; padding: 7px 10px; }
+      .coach-pip span { font-size: 0.64rem; }
+    }
+
+    /* ============================================================
+       TRAINERS
+       ============================================================ */
+    .trainers-section { background: var(--bg); }
+    .trainers-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s5);
+    }
+    .trainer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.45s, border-color 0.35s;
+      will-change: transform;
+    }
+    .trainer-card:hover { box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+
+    .trainer-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-sand);
+    }
+    .trainer-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center 25%;
+      transition: transform 1s var(--ease-out);
+    }
+    .trainer-card:hover .trainer-media img { transform: scale(1.05); }
+    .trainer-media::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(46,53,43,0.45) 100%);
+    }
+    .trainer-role-pill {
+      position: absolute; bottom: 14px; left: 14px;
+      z-index: 2;
+      background: rgba(250, 245, 238, 0.94);
+      color: var(--sage-deep);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px;
+      font-weight: 500;
+    }
+    .trainer-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+    .trainer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem; font-weight: 500;
+      color: var(--ink); line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .trainer-name em { font-style: italic; color: var(--terracotta); }
+    .trainer-bio {
+      font-size: 0.92rem; color: var(--ink-soft);
+      line-height: 1.65; margin-bottom: 20px;
+    }
+    .trainer-stats {
+      display: flex; gap: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .trainer-stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 500;
+      color: var(--ink); line-height: 1;
+    }
+    .trainer-stat span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+    .trainer-link {
+      margin-top: auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem;
+      color: var(--terracotta);
+      transition: gap 0.25s;
+    }
+    .trainer-link:hover { gap: 12px; }
+
+    /* Extended bench */
+    .bench {
+      margin-top: 34px;
+      padding: 26px 28px;
+      background: var(--bg-sand);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .bench-copy h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 500;
+      color: var(--ink); margin-bottom: 4px;
+    }
+    .bench-copy p { font-size: 0.84rem; color: var(--ink-muted); }
+    .bench-people { display: flex; gap: 22px; flex-wrap: wrap; }
+    .bench-person {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; text-align: center;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .bench-person:hover { transform: translateY(-4px); }
+    .bench-person img {
+      width: 62px; height: 62px; border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--bg);
+      box-shadow: 0 6px 14px rgba(46,53,43,0.12);
+      background: var(--bg-card);
+    }
+    .bench-person strong { font-size: 0.78rem; color: var(--ink); }
+    .bench-person span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+
+    @media (max-width: 860px) {
+      .trainers-grid { grid-template-columns: 1fr; }
+      .bench { justify-content: center; text-align: center; }
+      .bench-people { justify-content: center; }
+    }
+
+    /* ============================================================
+       PLANS
+       ============================================================ */
+    .plans-section {
+      background:
+        linear-gradient(180deg, var(--bg) 0%, #F5EEE4 50%, var(--bg) 100%);
+      overflow: hidden;
+    }
+    .leaf-corner {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: 0;
+    }
+    .leaf-corner.bl { left: -28px; bottom: 0; width: 220px; }
+    .leaf-corner.br { right: -20px; bottom: 0; width: 240px; }
+
+    .plans-header {
+      position: relative; z-index: 1;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: var(--bg-sand);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .bill-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--ink-soft);
+      transition: background 0.3s, color 0.3s;
+    }
+    .bill-btn.is-active {
+      background: var(--sage);
+      color: #fff;
+    }
+    .save-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(214, 122, 94, 0.18);
+      color: var(--terracotta-deep);
+      padding: 3px 7px; border-radius: 999px;
+    }
+    .bill-btn.is-active .save-tag {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .plans-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--s4); align-items: stretch;
+    }
+    .plan-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 34px 26px 26px;
+      display: flex; flex-direction: column;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s, border-color 0.3s, background 0.3s;
+    }
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+      background: #FBF7F0;
+    }
+    .plan-card.featured {
+      border-color: var(--terracotta);
+      background: #FDF8F2;
+      box-shadow: 0 18px 46px -16px rgba(214, 122, 94, 0.35);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 999px;
+      box-shadow: var(--shadow-terra);
+      white-space: nowrap;
+    }
+
+    .plan-head {
+      display: flex; align-items: center; gap: 13px;
+      margin-bottom: 18px;
+    }
+    .plan-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(95, 111, 88, 0.14);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .plan-icon svg { width: 21px; height: 21px; stroke: var(--sage); fill: none; stroke-width: 1.7; }
+    .plan-card.featured .plan-icon { background: rgba(214, 122, 94, 0.15); }
+    .plan-card.featured .plan-icon svg { stroke: var(--terracotta); }
+
+    .plan-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 500;
+      color: var(--ink); line-height: 1.12;
+    }
+    .plan-subtitle {
+      font-size: 0.8rem; color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .plan-price {
+      display: flex; align-items: baseline; gap: 6px;
+      margin-bottom: 6px;
+    }
+    .plan-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.55rem; font-weight: 500;
+      color: var(--ink); line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-period { font-size: 0.86rem; color: var(--ink-muted); }
+    .plan-bill-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      min-height: 15px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-features {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 26px; flex: 1;
+    }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 0.89rem; color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .plan-features li svg {
+      width: 15px; height: 15px; flex-shrink: 0;
+      margin-top: 3px;
+      stroke: var(--sage); stroke-width: 2.2; fill: none;
+    }
+    .plan-card.featured .plan-features li svg { stroke: var(--terracotta); }
+
+    .plan-btn {
+      display: block; width: 100%; text-align: center;
+      padding: 0.92rem 1.2rem;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #FAF5EE;
+      font-weight: 600; font-size: 0.9rem;
+      transition: background 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s;
+      will-change: transform;
+    }
+    .plan-btn:hover {
+      background: var(--sage-deep);
+      box-shadow: 0 10px 24px -8px rgba(95, 111, 88, 0.5);
+    }
+    .plan-card.featured .plan-btn {
+      background: var(--terracotta);
+      box-shadow: var(--shadow-terra);
+    }
+    .plan-card.featured .plan-btn:hover { background: var(--terracotta-deep); }
+
+    .plans-footnote {
+      position: relative; z-index: 1;
+      text-align: center;
+      font-size: 0.8rem; color: var(--ink-muted);
+      margin-top: 26px;
+    }
+
+    @media (max-width: 920px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        margin-inline: auto;
+        gap: 28px;
+      }
+      .plans-header { justify-content: center; text-align: center; }
+      .plans-header .billing-toggle { margin-inline: auto; }
+    }
+
+    /* ============================================================
+       STORIES
+       ============================================================ */
+    .stories-section { background: var(--bg-sand); }
+    .stories-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--s4);
+      margin-top: var(--s5);
+    }
+    .story-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+      display: flex; flex-direction: column;
+    }
+    .story-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .story-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; line-height: 0.7;
+      color: var(--terracotta); margin-bottom: 14px;
+    }
+    .story-card p {
+      font-size: 0.93rem; color: var(--ink-soft);
+      line-height: 1.68; margin-bottom: 20px;
+      flex: 1;
+    }
+    .story-author {
+      display: flex; align-items: center; gap: 12px;
+      padding-top: 16px; border-top: 1px solid var(--line);
+    }
+    .story-author img {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; border: 1.5px solid var(--sage);
+    }
+    .story-author strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .story-author span { font-size: 0.74rem; color: var(--ink-muted); }
+
+    @media (max-width: 860px) {
+      .stories-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq-section { background: var(--bg); }
+    .faq-list {
+      max-width: 800px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .faq-item.is-open {
+      border-color: var(--terracotta);
+      background: #FBF6EE;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 500;
+      color: var(--ink);
+      gap: 16px;
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(95, 111, 88, 0.12);
+      position: relative; flex-shrink: 0;
+      transition: transform 0.35s var(--ease-out), background 0.3s;
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: ''; position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--sage-deep);
+      transition: background 0.3s;
+    }
+    .faq-icon::before { width: 10px; height: 1.6px; }
+    .faq-icon::after { width: 1.6px; height: 10px; }
+    .faq-item.is-open .faq-icon { transform: rotate(45deg); background: var(--terracotta); }
+    .faq-item.is-open .faq-icon::before,
+    .faq-item.is-open .faq-icon::after { background: #fff; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease-out); }
+    .faq-a-inner {
+      padding: 0 24px 22px;
+      font-size: 0.94rem; color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       FINAL CTA
+       ============================================================ */
+    .cta-section { padding-block: var(--s8); background: var(--bg-sand); }
+    .cta-box {
+      position: relative;
+      background: linear-gradient(135deg, #5F6F58 0%, #4A5844 100%);
+      color: #FAF5EE;
+      border-radius: var(--r-xl);
+      padding: clamp(40px, 6vw, 74px) 24px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 28px 60px -20px rgba(46, 53, 43, 0.35);
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(214, 122, 94, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(250, 245, 238, 0.12), transparent 45%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 1; max-width: 680px; margin-inline: auto; }
+    .cta-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.8vw, 3.7rem);
+      font-weight: 400; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .cta-box h2 em { font-style: italic; color: #F2C9B8; }
+    .cta-box p {
+      font-size: 1rem; color: rgba(250, 245, 238, 0.85);
+      margin-bottom: 30px; line-height: 1.65;
+    }
+    .cta-form {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      max-width: 540px; margin-inline: auto;
+    }
+    .cta-form input {
+      flex: 1 1 190px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 245, 238, 0.28);
+      background: rgba(250, 245, 238, 0.12);
+      color: #fff; font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .cta-form input::placeholder { color: rgba(250, 245, 238, 0.65); }
+    .cta-form input:focus {
+      border-color: #FAF5EE;
+      background: rgba(250, 245, 238, 0.2);
+    }
+    .cta-form button {
+      flex: 0 0 auto;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 600; font-size: 0.92rem;
+      box-shadow: var(--shadow-terra);
+      transition: transform 0.3s var(--ease-spring), background 0.3s;
+      will-change: transform;
+    }
+    .cta-form button:hover { background: var(--terracotta-deep); transform: translateY(-2px); }
+    .cta-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: rgba(250, 245, 238, 0.65);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: var(--s6) 0 90px;
+      background: var(--bg);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      gap: var(--s6); flex-wrap: wrap;
+      margin-bottom: var(--s6);
+    }
+    .footer-brand { max-width: 320px; }
+    .footer-brand p {
+      margin-top: 12px; font-size: 0.88rem;
+      color: var(--ink-muted); line-height: 1.6;
+    }
+    .footer-cols { display: flex; gap: var(--s7); flex-wrap: wrap; }
+    .footer-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .footer-col a {
+      display: block; font-size: 0.88rem;
+      color: var(--ink-soft); padding: 4px 0;
+      transition: color 0.25s, padding-left 0.25s;
+    }
+    .footer-col a:hover { color: var(--terracotta); padding-left: 4px; }
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      font-size: 0.78rem; color: var(--ink-muted);
+    }
+
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: rgba(250, 245, 238, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      display: none; justify-content: center;
+    }
+    .sticky-cta a {
+      display: block; width: 100%; max-width: 420px;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 600; font-size: 0.9rem;
+      box-shadow: var(--shadow-terra);
+    }
+    @media (max-width: 940px) { .sticky-cta { display: flex; } }
+
+    .logo-image { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; }
+    .hero h1 { max-width: 760px; font-size: clamp(2.35rem, 3.8vw, 4.1rem); }
+    .hero-sub { max-width: 620px; }
+    .hero-float-card { max-width: 300px; }
+    .method-tab[data-tab="pranayama"].is-active { background: var(--ochre); color: #fff; }
+    .method-panel[hidden] { display: none; }
+    .method-content h3 { margin-top: 0; }
+    .method-list, .method-tags { margin-top: 20px; }
+    .stat-item a { color: inherit; text-decoration: none; }
+    .stat-item a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .illustrative-caption { display: block; margin-top: 10px; text-align: center; color: var(--ink-muted); font-size: .75rem; }
+    .story-initials { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 50%; background: var(--bg-sand); color: var(--sage); font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; }
+    .plans-footnote { max-width: 980px; margin: 28px auto 0; color: var(--ink-soft); text-align: center; line-height: 1.7; }
+    .cta-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 780px; margin-inline: auto; text-align: left; }
+    .cta-form .form-field { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+    .cta-form .form-field-full { grid-column: 1 / -1; }
+    .cta-form label { color: rgba(250,245,238,.92); font-size: .78rem; font-weight: 600; }
+    .cta-form input, .cta-form select { width: 100%; height: 48px; min-height: 48px; flex: 0 0 auto; padding: 11px 15px; border: 1px solid rgba(250,245,238,.34); border-radius: 12px; background: rgba(250,245,238,.12); color: #fff; font: inherit; font-size: .9rem; }
+    .cta-form select option { color: #2e352b; background: #fffdf9; }
+    .cta-form input::placeholder { color: rgba(250,245,238,.68); }
+    .cta-form button { grid-column: 1 / -1; justify-self: stretch; min-height: 50px; border: 0; cursor: pointer; }
+    .cta-form .form-feedback { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-radius: 10px; font-size: .87rem; }
+    .cta-form .form-success { background: rgba(222,239,213,.2); color: #fff; }
+    .cta-form .form-error { background: rgba(255,215,203,.2); color: #fff; }
+    .cta-note { max-width: 760px; margin-inline: auto; }
+    .cta-box .eyebrow { color: rgba(250,245,238,.82); }
+    .footer-notice { margin: 30px 0 20px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink-muted); font-size: .78rem; line-height: 1.65; }
+    .footer-notice strong { color: var(--ink); }
+    .footer-policies { display: flex; flex-wrap: wrap; gap: 16px; }
+    .whatsapp-float { position: fixed; right: 24px; bottom: 28px; z-index: 999; display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 12px; border-radius: 50px; background: #25D366; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.18); transition: transform .2s ease, box-shadow .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.22); }
+    .whatsapp-float svg { display: block; width: 28px; height: 28px; fill: currentColor; }
+    @keyframes stickySlideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 940px) { .sticky-cta { animation: stickySlideIn .45s var(--ease-out) both; } }
+    @media (max-width: 768px) {
+      .whatsapp-float { right: 16px; bottom: 86px; padding: 12px; border-radius: 50%; }
+      .whatsapp-label { display: none; }
+      .cta-form { grid-template-columns: 1fr; }
+      .cta-form .form-field-full, .cta-form button, .cta-form .form-feedback { grid-column: auto; }
+      .footer-cols { gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none !important; } .sticky-cta { animation: none !important; } }
+
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="Zuga Fitness home">
-        <img src="/assets/images/zuga-logo.webp" width="512" height="512" alt="Zuga Fitness logo">
-        <span>Zuga Fitness</span>
-      </a>
-      <div class="nav-links">
-        <a href="#method">Method</a>
-        <a href="#plans">Plans</a>
-        <a class="button" href="#pt-application">Book your trial</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Live coaching · Built around you</p>
-          <h1>1-on-1 Online Personal Training: Strength, Yoga, Dance Fitness &amp; Pranayama</h1>
-          <p>Practice live with a coach who sees how you move, adapts the session to your goals, and helps you build a routine that fits your day and timezone.</p>
-          <a class="button" href="#pt-application">Book Your Free 1-on-1 Trial Session</a>
-        </div>
-        <div class="hero-image">
-          <img src="/assets/images/anusha-pt.webp" width="852" height="1280" alt="Anusha, Zuga online personal training coach">
-          <div class="hero-note">Private sessions, real-time coaching, and a plan shaped around your needs.</div>
-        </div>
-      </div>
-    </section>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="wrap" aria-label="Zuga Fitness experience">
-      <p class="trustline">Founded 2023 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Zuga+Fitness+Bangalore" target="_blank" rel="noopener noreferrer">4.9★ on Google</a> · Coaches with 500+ and 1,500+ hours of live teaching</p>
-    </section>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <section class="section soft-section" id="method">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">The method</p>
-          <h2>Four ways to move, one plan for you</h2>
-          <p>Your coach can blend these practices around your goals, experience, and energy.</p>
-        </div>
-        <div class="grid-4">
-          <article class="card">
-            <span class="pillar-number">01</span>
-            <h3>Strength &amp; Conditioning</h3>
-            <p>Build functional strength, control, and capacity with live coaching and adaptable equipment swaps.</p>
-          </article>
-          <article class="card">
-            <span class="pillar-number">02</span>
-            <h3>Yoga</h3>
-            <p>Explore alignment-led movement and mobility, paced to your body and shaped by your goals.</p>
-          </article>
-          <article class="card">
-            <span class="pillar-number">03</span>
-            <h3>Dance Fitness</h3>
-            <p>Bring music and joyful movement into a live session designed for your comfort and fitness level.</p>
-          </article>
-          <article class="card">
-            <span class="pillar-number">04</span>
-            <h3>Pranayama &amp; Meditation</h3>
-            <p>Seated breathwork plus guided meditation for stress and sleep, in focused 30-minute sessions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap session-block">
-        <div>
-          <p class="eyebrow">The coaching experience</p>
-          <h2>Inside a live session</h2>
-          <p>One coach, one client, and feedback that responds to what is happening in the moment—not a generic video to follow alone.</p>
-        </div>
-        <ul class="check-list">
-          <li>Camera-on form checks</li>
-          <li>Session notes on WhatsApp</li>
-          <li>Weekly progress review</li>
-          <li>Equipment swaps</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section soft-section" id="coaches">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Meet your coaches</p>
-          <h2>Experienced, attentive instruction</h2>
-        </div>
-        <div class="grid-2">
-          <article class="card coach-card">
-            <img src="/assets/images/anusha-pt.webp" width="720" height="1079" loading="lazy" alt="Anusha demonstrating a yoga pose outdoors">
-            <div class="coach-copy">
-              <h3>Anusha</h3>
-              <p>500+ hours taught live. Certified Dance Fitness, Women's Wellness, PCOD &amp; Postpartum specialist.</p>
-            </div>
-          </article>
-          <article class="card coach-card">
-            <img src="/assets/images/mallinath-pt.webp" width="720" height="960" loading="lazy" alt="Mallinath seated outdoors at sunset">
-            <div class="coach-copy">
-              <h3>Mallinath</h3>
-              <p>1,500+ hrs yoga-therapy &amp; clinical training. Certified yoga therapist &amp; alignment specialist.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="plans">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Simple monthly plans</p>
-          <h2>Choose your coaching window</h2>
-          <p>Each plan includes live sessions Monday through Friday, five days a week.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card plan-card">
-            <h3>Standard 1-on-1</h3>
-            <p class="plan-price">₹10,000 <span>/ month</span></p>
-            <ul>
-              <li>60-min live sessions</li>
-              <li>Monday-Friday · 5 days/week</li>
-              <li>Start windows 6 am-9 pm IST</li>
-            </ul>
-            <a class="button button-light" href="#pt-application">Apply for a free trial</a>
-          </article>
-          <article class="card plan-card">
-            <span class="badge">For US/UK/EU timezones</span>
-            <h3>Overnight 1-on-1</h3>
-            <p class="plan-price">₹13,000 <span>/ month</span></p>
-            <ul>
-              <li>60-min live sessions</li>
-              <li>Monday-Friday · 5 days/week</li>
-              <li>Start windows 10 pm-5 am IST</li>
-            </ul>
-            <a class="button button-light" href="#pt-application">Apply for a free consultation</a>
-          </article>
-          <article class="card plan-card">
-            <h3>Pranayama &amp; Meditation 1-on-1</h3>
-            <p class="plan-price">₹6,000 <span>/ month</span></p>
-            <ul>
-              <li>30-min live sessions</li>
-              <li>Monday-Friday · 5 days/week</li>
-              <li>Timing confirmed at consultation</li>
-            </ul>
-            <a class="button button-light" href="#pt-application">Apply for a free trial</a>
-          </article>
-        </div>
-        <p class="terms">Monthly fee payable in advance. Once payment is made, no refund or cancellation. Missed individual sessions are not compensated; personal-training absences over 3 consecutive days can be compensated, subject to team confirmation. Pause, freeze or extension requests require approval.</p>
-      </div>
-    </section>
-
-    <section class="section trial" id="pt-application">
-      <div class="wrap trial-grid">
-        <div>
-          <p class="eyebrow">Start with a conversation</p>
-          <h2>Try one session. Find your fit.</h2>
-          <p class="trial-copy">Standard-window applicants can book one free 60-minute private trial session with a movement assessment and a written plan sent on WhatsApp. Overnight-window applicants get a free 30-minute consultation instead. No card required.</p>
-          <p class="trial-copy">Share your goals and preferred coaching window. Our team will follow up to confirm the next step.</p>
-        </div>
-        <form class="form-card" id="pt-lead-form" action="https://formspree.io/f/mnjlyoqr" method="POST">
-          <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html">
-          <input type="hidden" name="_subject" value="NEW 1-on-1 PT Lead - Zuga Fitness">
-          <input type="hidden" name="service_enquired" value="Online Personal Training">
-          <div hidden aria-hidden="true">
-            <label for="pt-gotcha">Leave this field empty</label>
-            <input id="pt-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-          </div>
-          <label for="pt-name">Name</label>
-          <input id="pt-name" name="name" type="text" autocomplete="name" required>
-          <label for="pt-email">Email</label>
-          <input id="pt-email" name="email" type="email" autocomplete="email" required>
-          <label for="pt-whatsapp">WhatsApp number</label>
-          <input id="pt-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required>
-          <label for="pt-focus">What would you like to focus on?</label>
-          <select id="pt-focus" name="focus" required>
-            <option value="" selected disabled>Choose your focus</option>
-            <option>Postpartum / Recovery</option>
-            <option>Hormonal Balance</option>
-            <option>Pain Management / Mobility</option>
-            <option>Functional Strength</option>
-            <option>Pranayama &amp; Meditation</option>
-            <option>Other</option>
-          </select>
-          <label for="pt-window">Preferred coaching window</label>
-          <select id="pt-window" name="preferred_window" required>
-            <option value="" selected disabled>Choose a window</option>
-            <option>Standard 6am-9pm IST</option>
-            <option>Overnight 10pm-5am IST</option>
-          </select>
-          <button class="button" type="submit">Apply for My Free Trial</button>
-          <p class="form-feedback form-success" id="pt-form-success" role="status" hidden>Thanks for reaching out. Your application was sent, and our team will contact you soon.</p>
-          <p class="form-feedback form-error" id="pt-form-error" role="alert" hidden>We could not send your application right now. Please try again or contact us on WhatsApp.</p>
-        </form>
-      </div>
-    </section>
-
-    <section class="section soft-section" id="testimonials">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Member stories</p>
-          <h2>What live coaching feels like</h2>
-        </div>
-        <div class="grid-3">
-          <figure class="card quote">
-            <blockquote>“I came to Zuga with severe back pain and a lot of skepticism about virtual training. Eight weeks later, my pain is gone, my posture is transformed, and I actually protect my calendar for these sessions.”</blockquote>
-            <figcaption><cite>Sarah J., Corporate Executive (London)</cite></figcaption>
-          </figure>
-          <figure class="card quote">
-            <blockquote>“I used to wake up at 3am with anxiety every night. After 3 weeks of Zuga's Pranayama sessions, I sleep through. I didn't expect breathing exercises to change this much.”</blockquote>
-            <figcaption><cite>Priya S., UK</cite></figcaption>
-          </figure>
-          <figure class="card quote">
-            <blockquote>“The PCOD dance program is life-changing. Even from New York, I feel connected and supported by the instructors during every session.”</blockquote>
-            <figcaption><cite>Anjali K., New York, USA</cite></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Frequently asked questions</p>
-          <h2>Good to know before you begin</h2>
-        </div>
-        <div class="faq-list">
-          <article class="faq-item">
-            <h3>Is every session private and one-on-one?</h3>
-            <p>Yes. Every coaching session is a live, private 1-on-1 session with your assigned coach.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Do I need equipment for online personal training?</h3>
-            <p>No. A yoga mat and a clear space are enough to begin; your coach can suggest practical equipment swaps for strength sessions.</p>
-          </article>
-          <article class="faq-item">
-            <h3>What happens during the free trial?</h3>
-            <p>Standard-window applicants can book one free 60-minute private trial session with a movement assessment and a written plan sent on WhatsApp. Overnight-window applicants receive a free 30-minute consultation instead. No card is required.</p>
-          </article>
-          <article class="faq-item">
-            <h3>What is your refund policy?</h3>
-            <p>The monthly fee is payable in advance. After payment, there are no refunds or cancellations. Missed individual sessions are not compensated. Personal-training absences longer than three consecutive days may be compensated only with team confirmation. Pause, freeze, or extension requests require approval.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Can you accommodate my timezone?</h3>
-            <p>Standard sessions start between 6 am and 9 pm IST; overnight sessions for US, UK and EU timezones start between 10 pm and 5 am IST. Pranayama &amp; Meditation timing is confirmed at consultation.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <nav class="footer-links" aria-label="Contact Zuga Fitness">
-        <a href="https://wa.me/917676379909">WhatsApp</a>
-        <a href="https://www.instagram.com/zuga_fitness/">Instagram</a>
-        <a href="mailto:hello@zugafitness.in">hello@zugafitness.in</a>
-      </nav>
-      <p class="disclaimer"><strong>Medical Disclaimer:</strong> Zuga Fitness provides movement, breathwork and dance fitness education and practice. We do not diagnose or treat medical or psychological conditions. Our sessions complement - never replace - care from a qualified physician or therapist. Consult your doctor before beginning any new exercise programme, particularly during pregnancy, postpartum, or while managing an existing health condition.</p>
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-lotus" viewBox="0 0 60 60">
+        <path d="M30 52C30 36 36 22 50 14C48 30 42 44 30 52Z" />
+        <path d="M30 52C30 36 24 22 10 14C12 30 18 44 30 52Z" />
+        <path d="M30 52C30 38 30 24 30 8" />
+        <path d="M30 52C22 46 14 42 6 42C14 48 22 50 30 52Z" />
+        <path d="M30 52C38 46 46 42 54 42C46 48 38 50 30 52Z" />
+      </svg>
+      <div class="preloader-word">Zuga <em>Fitness</em></div>
+      <div class="preloader-sub">1-on-1 Online Personal Training</div>
     </div>
-  </footer>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav" role="banner">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="Zuga Fitness home">
+        <img class="logo-image" src="/assets/images/zuga-logo.webp" width="512" height="512" alt="Zuga Fitness logo">
+        <span class="logo-text"><span class="logo-name">Zuga Fitness</span><span class="logo-sub">Live 1-on-1 Online Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/Online-Yoga-Classes.html">Group Classes</a>
+        <a href="/online-personal-training.html" class="active" aria-current="page">Personal Training</a>
+        <a href="/Online-Pranayama-Classes.html">Pranayama</a>
+        <a href="/Online-Yoga-Classes-For-PCOD.html">PCOD Yoga</a>
+        <a href="/Blog/">Blog</a>
+        <a href="mailto:hello@zugafitness.in">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <a href="/free-trial.html" class="nav-cta" data-magnetic>Try Free Class</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="/">Home</a><a href="/Online-Yoga-Classes.html">Group Classes</a>
+    <a href="/online-personal-training.html">Personal Training</a><a href="/Online-Pranayama-Classes.html">Pranayama</a>
+    <a href="/Online-Yoga-Classes-For-PCOD.html">PCOD Yoga</a><a href="/Blog/">Blog</a>
+    <a href="mailto:hello@zugafitness.in">Contact</a><a href="/free-trial.html">Try Free Class</a>
+  </div>
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="heroHeading">
+      <canvas id="dustCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="dot" aria-hidden="true"></span>Private 1-on-1 · Live on Zoom</div>
+          <h1 id="heroHeading">
+            <span class="line"><span class="line-inner c-sage">1-on-1 Online Personal</span></span>
+            <span class="line"><span class="line-inner c-terra">Training: Strength, Yoga,</span></span>
+            <span class="line"><span class="line-inner c-ink">Dance Fitness &amp; Pranayama</span></span>
+          </h1>
+          <div class="hero-sub-wrap">
+            <svg class="hero-sprig" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 36V10"/><path d="M14 18C19 16 22 11 22 5C17 7 14 12 14 18Z"/><path d="M14 24C9 22 6 17 6 11C11 13 14 18 14 24Z"/><path d="M14 30C20 28 24 24 25 19C19 20 15 25 14 30Z"/></svg>
+            <p class="hero-sub">Practice live with a coach who sees how you move, adapts the session to your goals, and helps you build a routine that fits your day and timezone.</p>
+          </div>
+          <div class="hero-actions"><a href="#pt-application" class="btn-terra" data-magnetic>Book your free 1-on-1 trial session <span class="arrow" aria-hidden="true">→</span></a><a href="#method" class="btn-sage-outline" data-magnetic>Explore the four pillars</a></div>
+        </div>
+        <div class="hero-visual">
+          <div class="sun-disc" aria-hidden="true"></div><div class="sun-rays" aria-hidden="true"></div>
+          <div class="hero-top-chip">1 Coach · 1 Student · Live</div>
+          <div class="hero-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="sealPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs><text><textPath href="#sealPath">PRIVATE 1-ON-1 · LIVE PERSONAL TRAINING · </textPath></text><div class="seal-center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div class="hero-photo-frame"><img src="/assets/images/online-yoga-personal-training-1-on-1-zuga-fitness-hero.webp" alt="Woman practicing a balance pose during a live online personal-training session" width="2070" height="1380" fetchpriority="high" decoding="async"></div>
+          <div class="hero-float-card"><span class="live-dot" aria-hidden="true"></span><div class="float-card-text"><strong id="nextSessionLabel">Checking the next 1-on-1 window…</strong><span>Weekday coaching · times in IST</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><em>Strength &amp; Conditioning</em> <span class="star">✦</span> <em>Yoga</em> <span class="star">✦</span> <em>Dance Fitness</em> <span class="star">✦</span> <em>Pranayama &amp; Meditation</em> <span class="star">✦</span> Live 1-on-1 on Zoom <span class="star">✦</span> Real-time form correction <span class="star">✦</span> IST · GMT · EST · GST · MYT · SGT <span class="star">✦</span> <em>Strength &amp; Conditioning</em> <span class="star">✦</span> <em>Yoga</em> <span class="star">✦</span> <em>Dance Fitness</em> <span class="star">✦</span> <em>Pranayama &amp; Meditation</em> <span class="star">✦</span> Live 1-on-1 on Zoom <span class="star">✦</span> Real-time form correction <span class="star">✦</span> IST · GMT · EST · GST · MYT · SGT <span class="star">✦</span> </span></div></div>
+
+    <!-- METHOD — four interactive pillar tabs -->
+    <section class="section method-section" id="method" aria-labelledby="methodHeading"><div class="container">
+<div class="section-head reveal"><div><div class="eyebrow">The Zuga Method</div><h2 id="methodHeading" class="section-title">Four ways to move.<br><em>One private coach.</em></h2><p class="section-desc">Your coach can blend these practices around your goals, experience, and energy.</p></div><a href="#pt-application" class="section-link">Book your free 1-on-1 trial session <span aria-hidden="true">→</span></a></div>
+<div class="method-shell reveal" id="methodShell"><div class="method-tabs" role="tablist" aria-label="Training pillars"><button class="method-tab is-active" role="tab" id="tab-strength" aria-selected="true" aria-controls="panel-strength" data-tab="strength"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg> Strength &amp; Conditioning</button>
+<button class="method-tab" role="tab" id="tab-yoga" aria-selected="false" aria-controls="panel-yoga" data-tab="yoga" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 12C9 9 9 5 12 2M12 12c3-3 3-7 0-10" stroke-linecap="round"/></svg> Yoga</button>
+<button class="method-tab" role="tab" id="tab-dance" aria-selected="false" aria-controls="panel-dance" data-tab="dance" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 13l12-2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Dance Fitness</button>
+<button class="method-tab" role="tab" id="tab-pranayama" aria-selected="false" aria-controls="panel-pranayama" data-tab="pranayama" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 12C9 9 9 5 12 2M12 12c3-3 3-7 0-10M5 22h14" stroke-linecap="round"/></svg> Pranayama &amp; Meditation</button></div>
+<div class="method-panel is-active" id="panel-strength" role="tabpanel" aria-labelledby="tab-strength" data-panel="strength"><div class="method-media"><img src="/assets/images/functional-strength-training-online.webp" alt="Functional strength training coached live with adaptable equipment swaps" width="800" height="533" loading="lazy" decoding="async"><span class="method-chip">01 · Strength &amp; Conditioning</span></div><div class="method-content"><h3>Strength &amp; Conditioning</h3><p>Build functional strength, control, and capacity with live coaching and adaptable equipment swaps.</p><ul class="method-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Movement assessment before your plan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Progressive loading scaled to your equipment</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Camera-on form checks</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Weekly progress review</li></ul><div class="method-tags"><span>60-minute sessions</span><span>Minimal equipment</span><span>All levels</span></div><a href="#pt-application" class="method-cta">Explore this practice <span aria-hidden="true">→</span></a></div></div>
+<div class="method-panel" id="panel-yoga" role="tabpanel" aria-labelledby="tab-yoga" data-panel="yoga"><div class="method-media"><img src="/assets/images/online-hatha-yoga-alignment.webp" alt="Alignment-led yoga practice coached online by a Zuga trainer" width="900" height="900" loading="lazy" decoding="async"><span class="method-chip">02 · Yoga</span></div><div class="method-content"><h3>Yoga</h3><p>Explore alignment-led movement and mobility, paced to your body and shaped by your goals.</p><ul class="method-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Live alignment guidance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Mobility and strength tailored to you</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Equipment alternatives when useful</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Progression matched to your practice</li></ul><div class="method-tags"><span>Private coaching</span><span>Mat-based options</span><span>All levels</span></div><a href="#pt-application" class="method-cta">Explore this practice <span aria-hidden="true">→</span></a></div></div>
+<div class="method-panel" id="panel-dance" role="tabpanel" aria-labelledby="tab-dance" data-panel="dance"><div class="method-media"><img src="/assets/images/online-dance-fitness.webp" alt="Joyful dance fitness movement coached in a live online session" width="800" height="533" loading="lazy" decoding="async"><span class="method-chip">03 · Dance Fitness</span></div><div class="method-content"><h3>Dance Fitness</h3><p>Bring music and joyful movement into a live session designed for your comfort and fitness level.</p><ul class="method-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Movement scaled to your coordination</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Low-impact alternatives available</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Music matched to your energy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Live feedback throughout</li></ul><div class="method-tags"><span>Private session</span><span>Cardio + joy</span><span>No dance background needed</span></div><a href="#pt-application" class="method-cta">Explore this practice <span aria-hidden="true">→</span></a></div></div>
+<div class="method-panel" id="panel-pranayama" role="tabpanel" aria-labelledby="tab-pranayama" data-panel="pranayama"><div class="method-media"><img src="/assets/images/meditation-benefits.webp" alt="Seated pranayama and guided meditation practice for stress and sleep" width="800" height="599" loading="lazy" decoding="async"><span class="method-chip">04 · Pranayama &amp; Meditation</span></div><div class="method-content"><h3>Pranayama &amp; Meditation</h3><p>Seated breathwork plus guided meditation for stress and sleep, in focused 30-minute sessions.</p><ul class="method-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Seated breathwork practice</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Guided meditation</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>A calm, private setting</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>30-minute sessions</li></ul><div class="method-tags"><span>30-minute sessions</span><span>Timing by consultation</span><span>Stress and sleep support</span></div><a href="#pt-application" class="method-cta">Explore this practice <span aria-hidden="true">→</span></a></div></div>
+</div></div></section>
+
+    <!-- STATS BAND -->
+    <section class="stats-band" aria-label="Zuga personal training by the numbers"><div class="container stats-grid">
+      <div class="stat-item"><span class="stat-num" data-count="500" data-suffix="+">500+</span><span class="stat-label">Students coached</span></div>
+      <div class="stat-item"><span class="stat-num" data-count="20" data-suffix="+">20+</span><span class="stat-label">Live classes/month</span></div>
+      <div class="stat-item"><span class="stat-num" data-count="6">6</span><span class="stat-label">Timezones</span></div>
+      <div class="stat-item"><a href="https://www.google.com/maps/search/?api=1&amp;query=Zuga+Fitness+Bangalore" target="_blank" rel="noopener noreferrer" aria-label="Read Zuga Fitness Google reviews"><span class="stat-num" data-count="4.9" data-decimals="1">4.9</span><span class="stat-label">Google rating</span></a></div>
+    </div></section>
+
+    <!-- LIVE SESSION HUD -->
+    <section class="section hud-section" id="session" aria-labelledby="hudHeading"><div class="container hud-grid">
+      <div class="hud-copy reveal"><div class="eyebrow">Inside a live session</div><h2 id="hudHeading" class="section-title">Coaching you can <em>feel</em>.</h2>
+        <p>One coach, one client, and feedback that responds to what is happening in the moment—not a generic video to follow alone.</p>
+        <ul class="hud-checklist"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Camera-on form checks</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Session notes on WhatsApp</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Weekly progress review</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Equipment swaps</li></ul>
+        <a href="#pt-application" class="section-link">Try a live session free <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="session-window reveal tilt" data-tilt>
+        <div class="session-bar"><div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div><div class="session-title">Zuga Live · Private Session</div><div class="session-meta"><span class="live-pill"><span class="live-dot"></span>LIVE</span><span id="sessionClock">00:42:18</span></div></div>
+        <div class="session-media"><img src="/assets/images/home-workout.webp" alt="Student following a live online movement session at home" width="800" height="1202" loading="lazy" decoding="async"><div class="session-overlay">
+          <div class="hud-top-row"><div class="hud-callout" id="hudCallout"><span class="callout-dot" aria-hidden="true"></span><span id="hudCalloutText">Chest tall — lengthen through the spine</span></div><span class="hud-tag">Form check · ✓</span></div>
+          <div class="hud-bottom-row"><div class="coach-pip"><img src="/assets/images/anusha-pt.webp" alt="Anusha, Zuga coach" width="720" height="1079" loading="lazy" decoding="async"><span>Anusha · Coaching live</span></div>
+            <div class="rep-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="rep-track" cx="32" cy="32" r="26"></circle><circle class="rep-fill" cx="32" cy="32" r="26"></circle></svg><div class="rep-text"><strong>8</strong><span>/ 12 reps</span></div></div>
+          </div>
+        </div></div>
+        <div class="session-controls"><div class="ctrl-group"><button class="ctrl-btn" type="button" aria-label="Microphone on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/></svg></button><button class="ctrl-btn" type="button" aria-label="Camera on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ctrl-btn" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="session-note">“Slow the descent — 3 seconds down.”</div><span class="end-pill">End session</span></div>
+      </div><small class="illustrative-caption">Session view (illustrative)</small>
+    </div></section>
+
+    <!-- TRAINERS -->
+    <section class="section trainers-section" id="trainers" aria-labelledby="trainersHeading"><div class="container">
+      <div class="section-head reveal"><div><div class="eyebrow">Your personal trainers</div><h2 id="trainersHeading" class="section-title">Meet your <em>1-on-1 coaches</em></h2></div><a href="#pt-application" class="section-link">Book your free 1-on-1 trial session <span aria-hidden="true">→</span></a></div>
+      <div class="trainers-grid reveal-stagger">
+        <article class="trainer-card tilt" data-tilt><div class="trainer-media"><img src="/assets/images/anusha-pt.webp" alt="Anusha, Zuga personal trainer and certified Dance Fitness, Women's Wellness, PCOD and Postpartum specialist" width="720" height="1079" loading="lazy" decoding="async"><span class="trainer-role-pill">Strength &amp; Dance Fitness Trainer</span></div><div class="trainer-body"><h3 class="trainer-name">Anu<em>sha</em></h3><p class="trainer-bio">500+ hours taught live. Certified Dance Fitness, Women's Wellness, PCOD &amp; Postpartum specialist.</p><div class="trainer-stats"><div class="trainer-stat"><strong>500+</strong><span>Live hours taught</span></div><div class="trainer-stat"><strong>4</strong><span>Specialties</span></div></div><a href="#pt-application" class="trainer-link">Train 1-on-1 with Anusha <span aria-hidden="true">→</span></a></div></article>
+        <article class="trainer-card tilt" data-tilt><div class="trainer-media"><img src="/assets/images/mallinath-pt.webp" alt="Mallinath, certified yoga therapist and alignment specialist" width="720" height="960" loading="lazy" decoding="async"><span class="trainer-role-pill">Yoga Therapy &amp; Alignment</span></div><div class="trainer-body"><h3 class="trainer-name">Malli<em>nath</em></h3><p class="trainer-bio">1,500+ hrs yoga-therapy &amp; clinical training. Certified yoga therapist &amp; alignment specialist.</p><div class="trainer-stats"><div class="trainer-stat"><strong>1,500+</strong><span>Training hours</span></div><div class="trainer-stat"><strong>Yoga</strong><span>Therapy focus</span></div></div><a href="#pt-application" class="trainer-link">Train 1-on-1 with Mallinath <span aria-hidden="true">→</span></a></div></article>
+      </div>
+    </div></section>
+
+    <!-- PLANS -->
+    <section class="section plans-section" id="plans" aria-labelledby="plansHeading">
+      <svg class="leaf-corner bl" viewBox="0 0 220 260" aria-hidden="true"><path d="M10 250C30 180 80 120 170 90C140 170 80 230 10 250Z" fill="rgba(95,111,88,0.08)" stroke="rgba(95,111,88,0.25)" stroke-width="1.2"/><path d="M30 250C70 200 130 170 210 165C170 225 110 250 30 250Z" fill="rgba(95,111,88,0.06)" stroke="rgba(95,111,88,0.22)" stroke-width="1.2"/></svg>
+      <div class="container"><div class="plans-header reveal"><div><div class="eyebrow">1-on-1 plans</div><h2 id="plansHeading" class="section-title">Private coaching,<br><em>built around you.</em></h2><p class="section-desc">Monday-Friday · five live sessions per week.</p></div></div>
+        <div class="plans-grid reveal-stagger">
+          <article class="plan-card tilt" data-tilt><div class="plan-head"><div class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21C12 14 15 9 21 6C20 13 17 18 12 21Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21C12 14 9 9 3 6C4 13 7 18 12 21Z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3 class="plan-title">Standard 1-on-1</h3><div class="plan-subtitle">Private weekday coaching</div></div></div><div class="plan-price"><span class="plan-amount">₹10,000</span><span class="plan-period">/ month</span></div><ul class="plan-features"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>60-min live sessions</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Monday-Friday · 5 days/week</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Start windows 6 am-9 pm IST</li></ul><a href="#pt-application" class="plan-btn" data-magnetic>Apply for a free trial</a></article>
+          <article class="plan-card featured tilt" data-tilt><div class="plan-badge">For US/UK/EU timezones</div><div class="plan-head"><div class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" stroke-linecap="round"/><circle cx="12" cy="12" r="5"/></svg></div><div><h3 class="plan-title">Overnight 1-on-1</h3><div class="plan-subtitle">Private weekday coaching</div></div></div><div class="plan-price"><span class="plan-amount">₹13,000</span><span class="plan-period">/ month</span></div><ul class="plan-features"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>60-min live sessions</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Monday-Friday · 5 days/week</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Start windows 10 pm-5 am IST</li></ul><a href="#pt-application" class="plan-btn" data-magnetic>Apply for a free consultation</a></article>
+          <article class="plan-card tilt" data-tilt><div class="plan-head"><div class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C9 9 9 5 12 2M12 12c3-3 3-7 0-10M5 22h14" stroke-linecap="round"/></svg></div><div><h3 class="plan-title">Pranayama &amp; Meditation 1-on-1</h3><div class="plan-subtitle">Breathwork and guided meditation</div></div></div><div class="plan-price"><span class="plan-amount">₹6,000</span><span class="plan-period">/ month</span></div><ul class="plan-features"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>30-min live sessions</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Monday-Friday · 5 days/week</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Timing confirmed at consultation</li></ul><a href="#pt-application" class="plan-btn" data-magnetic>Apply for a free trial</a></article>
+        </div>
+        <p class="plans-footnote reveal">Monthly fee payable in advance. Once payment is made, no refund or cancellation. Missed individual sessions are not compensated; personal-training absences over 3 consecutive days can be compensated, subject to team confirmation. Pause, freeze or extension requests require approval.</p>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="section stories-section" id="testimonials" aria-labelledby="storiesHeading"><div class="container">
+      <div class="section-head reveal"><div><div class="eyebrow">Student stories</div><h2 id="storiesHeading" class="section-title">What live coaching <em>feels like</em></h2></div><a href="#pt-application" class="section-link">Start your own story <span aria-hidden="true">→</span></a></div>
+      <div class="stories-grid reveal-stagger">
+        <article class="story-card"><div class="story-quote" aria-hidden="true">“</div><p>“I came to Zuga with severe back pain and a lot of skepticism about virtual training. Eight weeks later, my pain is gone, my posture is transformed, and I actually protect my calendar for these sessions.”</p><div class="story-author"><span class="story-initials" aria-hidden="true">SJ</span><div><strong>Sarah J.</strong><span>Corporate Executive (London)</span></div></div></article>
+        <article class="story-card"><div class="story-quote" aria-hidden="true">“</div><p>“I used to wake up at 3am with anxiety every night. After 3 weeks of Zuga's Pranayama sessions, I sleep through. I didn't expect breathing exercises to change this much.”</p><div class="story-author"><span class="story-initials" aria-hidden="true">PS</span><div><strong>Priya S.</strong><span>UK</span></div></div></article>
+        <article class="story-card"><div class="story-quote" aria-hidden="true">“</div><p>“The PCOD dance program is life-changing. Even from New York, I feel connected and supported by the instructors during every session.”</p><div class="story-author"><span class="story-initials" aria-hidden="true">AK</span><div><strong>Anjali K.</strong><span>New York, USA</span></div></div></article>
+      </div>
+    </div></section>
+
+    <!-- FAQ -->
+<section class="section faq-section" id="faq" aria-labelledby="faqHeading"><div class="container"><div class="section-head center reveal"><div><div class="eyebrow center">Questions</div><h2 id="faqHeading" class="section-title">Private coaching, <em>answered.</em></h2></div></div><div class="faq-list reveal"><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is every session private and one-on-one?<span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Every coaching session is a live, private 1-on-1 session with your assigned coach.</div></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Do I need equipment for online personal training?<span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a"><div class="faq-a-inner">No. A yoga mat and a clear space are enough to begin; your coach can suggest practical equipment swaps for strength sessions.</div></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What happens during the free trial?<span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a"><div class="faq-a-inner">Standard-window applicants can book one free 60-minute private trial session with a movement assessment and a written plan sent on WhatsApp. Overnight-window applicants receive a free 30-minute consultation instead. No card is required.</div></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What is your refund policy?<span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a"><div class="faq-a-inner">The monthly fee is payable in advance. After payment, there are no refunds or cancellations. Missed individual sessions are not compensated. Personal-training absences longer than three consecutive days may be compensated only with team confirmation. Pause, freeze, or extension requests require approval.</div></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can you accommodate my timezone?<span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a"><div class="faq-a-inner">Standard sessions start between 6 am and 9 pm IST; overnight sessions for US, UK and EU timezones start between 10 pm and 5 am IST. Pranayama &amp; Meditation timing is confirmed at consultation.</div></div></div>
+</div></div></section>
+
+    <!-- FINAL CTA -->
+    <section class="section cta-section" id="pt-application" aria-labelledby="ctaHeading"><div class="container"><div class="cta-box reveal"><div class="cta-content">
+      <div class="eyebrow">Start with a conversation</div><h2 id="ctaHeading">Try one session. <em>Find your fit.</em></h2>
+      <p>Standard-window applicants can book one free 60-minute private trial session with a movement assessment and a written plan sent on WhatsApp. Overnight-window applicants get a free 30-minute consultation instead. No card required.</p>
+      <p>Share your goals and preferred coaching window. Our team will follow up to confirm the next step.</p>
+      <form class="cta-form" id="pt-lead-form" action="https://formspree.io/f/mnjlyoqr" method="POST">
+        <input type="hidden" name="_next" value="https://zugafitness.in/thank-you.html"><input type="hidden" name="_subject" value="NEW 1-on-1 PT Lead - Zuga Fitness"><input type="hidden" name="service_enquired" value="Online Personal Training">
+        <div hidden aria-hidden="true"><label for="pt-gotcha">Leave this field empty</label><input id="pt-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="form-field"><label for="pt-name">Name</label><input id="pt-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="form-field"><label for="pt-email">Email</label><input id="pt-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="form-field"><label for="pt-whatsapp">WhatsApp number</label><input id="pt-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required></div>
+        <div class="form-field"><label for="pt-focus">What would you like to focus on?</label><select id="pt-focus" name="focus" required><option value="" selected disabled>Choose your focus</option><option>Postpartum / Recovery</option><option>Hormonal Balance</option><option>Pain Management / Mobility</option><option>Functional Strength</option><option>Pranayama &amp; Meditation</option><option>Other</option></select></div>
+        <div class="form-field form-field-full"><label for="pt-window">Preferred coaching window</label><select id="pt-window" name="preferred_window" required><option value="" selected disabled>Choose a window</option><option>Standard 6am-9pm IST</option><option>Overnight 10pm-5am IST</option></select></div>
+        <button type="submit" data-magnetic>Apply for My Free Trial</button>
+        <div class="form-feedback form-success" id="pt-form-success" role="status" hidden>Thanks for reaching out. Your application was sent, and our team will contact you soon.</div>
+        <div class="form-feedback form-error" id="pt-form-error" role="alert" hidden>We could not send your application right now. Please try again or contact us on WhatsApp.</div>
+      </form>
+      <p class="cta-note">No card required. We will follow up to confirm your trial or consultation.</p>
+    </div></div></div></section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo"><div class="container">
+    <div class="footer-top"><div class="footer-brand"><a href="/" class="logo" aria-label="Zuga Fitness home"><img class="logo-image" src="/assets/images/zuga-logo.webp" width="512" height="512" alt="Zuga Fitness logo"><span class="logo-text"><span class="logo-name">Zuga Fitness</span><span class="logo-sub">Movement for every body</span></span></a><p>Private 1-on-1 online coaching in strength, yoga, dance fitness, pranayama and meditation.</p></div>
+      <div class="footer-cols"><div class="footer-col"><h4>Global classes</h4><a href="/Online-Yoga-Classes.html">Group Yoga Classes</a><a href="/online-personal-training.html">Personal Training</a><a href="/Online-Pranayama-Classes.html">Pranayama &amp; Meditation</a><a href="/Online-Yoga-Classes-For-PCOD.html">PCOD Yoga</a><a href="/Blog/">Blog</a></div>
+        <div class="footer-col"><h4>Policies</h4><div class="footer-policies"><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/refund-policy.html">Refund Policy</a></div></div>
+        <div class="footer-col"><h4>Contact</h4><a href="https://wa.me/917676379909?text=Hi%20Zuga%21%20I%27d%20like%20to%20know%20more%20about%201-on-1%20personal%20training" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/zuga_fitness/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:hello@zugafitness.in">hello@zugafitness.in</a></div>
+      </div>
+    </div>
+    <p class="footer-notice"><strong>Medical Disclaimer:</strong> Zuga Fitness provides movement, breathwork and dance fitness education and practice. We do not diagnose or treat medical or psychological conditions. Our sessions complement - never replace - care from a qualified physician or therapist. Consult your doctor before beginning any new exercise programme, particularly during pregnancy, postpartum, or while managing an existing health condition.</p>
+    <div class="footer-bottom"><span>© 2026 Zuga Fitness · Online Personal Training</span><span>Made for movers · Across all timezones</span></div>
+  </div></footer>
+
+  <div class="sticky-cta"><a href="#pt-application">Book your free 1-on-1 trial session <span aria-hidden="true">→</span></a></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
   <script>
     (function () {
-      const form = document.getElementById("pt-lead-form");
-      const successMessage = document.getElementById("pt-form-success");
-      const errorMessage = document.getElementById("pt-form-error");
+      'use strict';
 
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        successMessage.hidden = true;
-        errorMessage.hidden = true;
+      const isTouch = window.matchMedia('(hover: none)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        try {
-          const response = await fetch(form.action, {
-            method: form.method,
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-          if (!response.ok) {
-            throw new Error("Form submission failed with status " + response.status);
-          }
-          form.reset();
-          successMessage.hidden = false;
-        } catch (error) {
-          console.error(error);
-          errorMessage.hidden = false;
+      /* PRELOADER */
+      const preloader = document.getElementById('preloader');
+      const hidePreloader = () => { if (preloader) preloader.classList.add('is-gone'); };
+      window.addEventListener('load', () => setTimeout(hidePreloader, 650));
+      setTimeout(hidePreloader, 2300);
+
+      /* CUSTOM CURSOR (desktop only) */
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+      if (cursorDot && cursorRing && !isTouch && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.body.classList.add('has-cursor');
+        let mouseX = -100, mouseY = -100;
+        let ringX = -100, ringY = -100;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+        });
+
+        const animateRing = () => {
+          ringX += (mouseX - ringX) * 0.18;
+          ringY += (mouseY - ringY) * 0.18;
+          cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+          requestAnimationFrame(animateRing);
+        };
+        animateRing();
+
+        const hoverSelectors = 'a, button, [data-magnetic], .tilt, .plan-card, .story-card, .faq-q, .method-tab';
+        document.querySelectorAll(hoverSelectors).forEach((el) => {
+          el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hover'));
+          el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hover'));
+        });
+      }
+
+      /* SCROLL PROGRESS */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const updateScrollProgress = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (scrollProgress) scrollProgress.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      /* NAV STATE */
+      const nav = document.getElementById('nav');
+      const onNavScroll = () => { if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 40); };
+      window.addEventListener('scroll', onNavScroll, { passive: true });
+      onNavScroll();
+
+      /* MOBILE MENU */
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      let menuOpen = false;
+
+      const toggleMenu = (open) => {
+        menuOpen = open;
+        mobileMenu.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        const spans = navToggle.querySelectorAll('span');
+        if (open) {
+          spans[0].style.transform = 'translateY(3.5px) rotate(45deg)';
+          spans[1].style.transform = 'translateY(-3.5px) rotate(-45deg)';
+        } else {
+          spans[0].style.transform = '';
+          spans[1].style.transform = '';
         }
+      };
+      if (navToggle && mobileMenu) navToggle.addEventListener('click', () => toggleMenu(!menuOpen));
+      if (mobileMenu) mobileMenu.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => toggleMenu(false))
+      );
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) toggleMenu(false);
       });
-    }());
+
+      /* REVEAL OBSERVER */
+      const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ============================================================
+         METHOD TABS — interactive + auto-advance
+      ============================================================ */
+      const tabs = Array.from(document.querySelectorAll('.method-tab'));
+      const panels = Array.from(document.querySelectorAll('.method-panel'));
+      const methodShell = document.getElementById('methodShell');
+      let currentTab = 0;
+      let methodVisible = true;
+      let methodHover = false;
+      let userPausedUntil = 0;
+
+      const activateTab = (index, focusTab) => {
+        currentTab = index;
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (active && focusTab) tab.focus();
+        });
+        panels.forEach((panel, i) => {
+          panel.classList.toggle('is-active', i === index);
+        });
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+          activateTab(i, false);
+          userPausedUntil = Date.now() + 12000;
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const next = (currentTab + dir + tabs.length) % tabs.length;
+            activateTab(next, true);
+            userPausedUntil = Date.now() + 12000;
+          }
+        });
+      });
+
+      if (methodShell) {
+        methodShell.addEventListener('mouseenter', () => { methodHover = true; });
+        methodShell.addEventListener('mouseleave', () => { methodHover = false; });
+        methodShell.addEventListener('focusin', () => { methodHover = true; });
+        methodShell.addEventListener('focusout', () => { methodHover = false; });
+
+        if ('IntersectionObserver' in window) {
+          const methodIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => { methodVisible = entry.isIntersecting; });
+            },
+            { threshold: 0.15 }
+          );
+          methodIO.observe(methodShell);
+        }
+
+        if (!reducedMotion) {
+          setInterval(() => {
+            if (!methodVisible || methodHover) return;
+            if (Date.now() < userPausedUntil) return;
+            activateTab((currentTab + 1) % tabs.length, false);
+          }, 6500);
+        }
+      }
+
+      /* ============================================================
+         COUNTERS
+      ============================================================ */
+      const counters = document.querySelectorAll('[data-count]');
+      const finalCounterValue = (el) => {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        return (decimals > 0 ? target.toFixed(decimals) : target.toLocaleString('en-IN')) + suffix;
+      };
+      if (counters.length && (reducedMotion || !('IntersectionObserver' in window))) {
+        counters.forEach((el) => { el.textContent = finalCounterValue(el); });
+      } else if (counters.length) {
+        const counterIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = parseFloat(el.dataset.count);
+              const decimals = parseInt(el.dataset.decimals || '0', 10);
+              const suffix = el.dataset.suffix || '';
+              const duration = 1700;
+              const start = performance.now();
+              el.classList.add('is-counting');
+              el.addEventListener('animationend', () => el.classList.remove('is-counting'), { once: true });
+
+              const tick = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const val = target * eased;
+                el.textContent = (decimals > 0
+                  ? val.toFixed(decimals)
+                  : Math.floor(val).toLocaleString('en-IN')) + suffix;
+                if (t < 1) requestAnimationFrame(tick);
+                else {
+                  el.textContent = (decimals > 0
+                    ? target.toFixed(decimals)
+                    : target.toLocaleString('en-IN')) + suffix;
+                }
+              };
+              requestAnimationFrame(tick);
+              counterIO.unobserve(el);
+            });
+          },
+          { threshold: 0.5 }
+        );
+        counters.forEach((c) => counterIO.observe(c));
+      }
+
+      /* ============================================================
+         LIVE SESSION HUD — callout cycling + timer
+      ============================================================ */
+      const hudSection = document.getElementById('session');
+      const hudCallout = document.getElementById('hudCallout');
+      const hudCalloutText = document.getElementById('hudCalloutText');
+      const sessionClock = document.getElementById('sessionClock');
+      let hudVisible = true;
+      let hudSeconds = 42 * 60 + 18;
+
+      const formatClock = (s) => {
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+      };
+
+      if (hudSection) {
+        if ('IntersectionObserver' in window) {
+          const hudIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => { hudVisible = entry.isIntersecting; });
+            },
+            { threshold: 0.1 }
+          );
+          hudIO.observe(hudSection);
+        }
+
+        setInterval(() => {
+          if (!hudVisible) return;
+          hudSeconds += 1;
+          if (sessionClock) sessionClock.textContent = formatClock(hudSeconds);
+        }, 1000);
+
+        const calloutMessages = [
+          'Chest tall — lengthen through the spine',
+          'Knees tracking over toes',
+          'Slow the descent — 3 seconds down',
+          'Big exhale at the top',
+          'Shoulders down, ribs stacked'
+        ];
+        let calloutIndex = 0;
+
+        if (hudCallout && hudCalloutText) {
+          setInterval(() => {
+            if (!hudVisible || reducedMotion) return;
+            hudCallout.classList.add('is-switching');
+            setTimeout(() => {
+              calloutIndex = (calloutIndex + 1) % calloutMessages.length;
+              hudCalloutText.textContent = calloutMessages[calloutIndex];
+              hudCallout.classList.remove('is-switching');
+            }, 350);
+          }, 2900);
+        }
+      }
+
+      /* ============================================================
+         FAQ ACCORDION
+      ============================================================ */
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.contains('is-open');
+
+          document.querySelectorAll('.faq-item').forEach((i) => {
+            i.classList.remove('is-open');
+            i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            i.querySelector('.faq-a').style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            const panel = item.querySelector('.faq-a');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+
+      /* FORM SUBMISSION */
+      const form = document.getElementById('pt-lead-form');
+      const successMessage = document.getElementById('pt-form-success');
+      const errorMessage = document.getElementById('pt-form-error');
+      if (form && successMessage && errorMessage) {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          successMessage.hidden = true;
+          errorMessage.hidden = true;
+          const submitButton = form.querySelector('button[type="submit"]');
+          const originalText = submitButton.textContent;
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending…';
+          try {
+            const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Form submission failed with status ' + response.status);
+            form.reset();
+            successMessage.hidden = false;
+          } catch (error) {
+            console.error(error);
+            errorMessage.hidden = false;
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+          }
+        });
+      }
+
+      /* NEXT WEEKDAY COACHING WINDOW — computed in IST, not a booked appointment */
+      const nextSessionLabel = document.getElementById('nextSessionLabel');
+      const updateNextWindow = () => {
+        if (!nextSessionLabel) return;
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+        const part = (type) => parts.find((item) => item.type === type).value;
+        const year = Number(part('year')), month = Number(part('month')), day = Number(part('day')), hour = Number(part('hour'));
+        const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+        const previousWeekday = new Date(Date.UTC(year, month - 1, day - 1)).getUTCDay();
+        const weekdayOpen = weekday >= 1 && weekday <= 5;
+        if (weekdayOpen && hour >= 6 && hour < 21) {
+          nextSessionLabel.textContent = 'Standard window open · 6 AM–9 PM IST';
+          return;
+        }
+        if ((weekdayOpen && hour >= 22) || (hour < 5 && previousWeekday >= 1 && previousWeekday <= 5)) {
+          nextSessionLabel.textContent = 'Overnight window open · 10 PM–5 AM IST';
+          return;
+        }
+        let next = null;
+        for (let offset = 0; offset < 8 && !next; offset += 1) {
+          const candidateDay = new Date(Date.UTC(year, month - 1, day + offset)).getUTCDay();
+          if (candidateDay < 1 || candidateDay > 5) continue;
+          for (const startHour of [6, 22]) {
+            const instant = Date.UTC(year, month - 1, day + offset, startHour, 0) - (5 * 60 + 30) * 60000;
+            if (instant > now.getTime()) { next = { instant, startHour }; break; }
+          }
+        }
+        if (!next) {
+          nextSessionLabel.textContent = 'Weekday 1-on-1 windows · 6 AM–9 PM and 10 PM–5 AM IST';
+          return;
+        }
+        const when = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: 'numeric', minute: '2-digit', hourCycle: 'h12' }).format(new Date(next.instant));
+        nextSessionLabel.textContent = 'Next ' + (next.startHour === 6 ? 'standard' : 'overnight') + ' window · ' + when + ' IST';
+      };
+      updateNextWindow();
+      window.setInterval(updateNextWindow, 60000);
+
+      /* ============================================================
+         MAGNETIC BUTTONS
+      ============================================================ */
+      if (!isTouch && !reducedMotion) {
+        document.querySelectorAll('[data-magnetic]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            el.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = '';
+          });
+        });
+      }
+
+      /* ============================================================
+         3D TILT
+      ============================================================ */
+      if (!isTouch && !reducedMotion) {
+        document.querySelectorAll('[data-tilt]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            el.style.transform = `perspective(1100px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = '';
+          });
+        });
+      }
+
+      /* ============================================================
+         HERO DUST CANVAS — warm drifting motes
+      ============================================================ */
+      const canvas = document.getElementById('dustCanvas');
+      const hero = document.getElementById('home');
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let w, h, dpr;
+        let particles = [];
+        let rafId = null;
+        let running = true;
+
+        const resize = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = canvas.clientWidth;
+          h = canvas.clientHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          initParticles();
+        };
+
+        const initParticles = () => {
+          const count = Math.min(30, Math.floor(w / 42));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.8 + 0.7,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: -(Math.random() * 0.22 + 0.05),
+            alpha: Math.random() * 0.28 + 0.12,
+            warm: Math.random() > 0.45
+          }));
+        };
+
+        const draw = () => {
+          if (!running) return;
+          ctx.clearRect(0, 0, w, h);
+
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.y < -10) {
+              p.y = h + 10;
+              p.x = Math.random() * w;
+            }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+
+            const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+            if (p.warm) {
+              gradient.addColorStop(0, `rgba(214, 122, 94, ${p.alpha})`);
+              gradient.addColorStop(1, 'rgba(214, 122, 94, 0)');
+            } else {
+              gradient.addColorStop(0, `rgba(201, 154, 91, ${p.alpha * 0.9})`);
+              gradient.addColorStop(1, 'rgba(201, 154, 91, 0)');
+            }
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          rafId = requestAnimationFrame(draw);
+        };
+
+        const start = () => {
+          if (rafId === null) rafId = requestAnimationFrame(draw);
+        };
+        const stop = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        };
+
+        resize();
+        start();
+
+        window.addEventListener('resize', () => {
+          stop();
+          resize();
+          if (running) start();
+        });
+
+        if (hero && 'IntersectionObserver' in window) {
+          const heroIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                running = entry.isIntersecting;
+                if (running) start();
+                else stop();
+              });
+            },
+            { threshold: 0.02 }
+          );
+          heroIO.observe(hero);
+        }
+      }
+
+      /* ============================================================
+         SMOOTH ANCHOR SCROLL
+      ============================================================ */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      });
+
+    })();
   </script>
+
+  <a class="whatsapp-float" href="https://wa.me/917676379909?text=Hi%20Zuga%21%20I%27d%20like%20to%20know%20more%20about%201-on-1%20personal%20training" target="_blank" rel="noopener noreferrer" aria-label="Chat with Zuga on WhatsApp: Hi Zuga! I'd like to know more about 1-on-1 personal training">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.88 11.88 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.5h.01C18.64 23.86 24 18.51 24 11.93c0-3.18-1.24-6.17-3.48-8.45ZM12.06 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span class="whatsapp-label">WhatsApp us</span>
+  </a>
 </body>
 </html>
