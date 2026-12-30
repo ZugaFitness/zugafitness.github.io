@@ -168,7 +168,8 @@ Base Domain: https://zugafitness.in
 | /live_html/pt3.html | utility-noindex | n | n | shadow duplicate - retire at migration |
 | /live_html/singapore.html | utility-noindex | n | n | shadow duplicate - retire at migration |
 | /live_html/usa.html | utility-noindex | n | n | shadow duplicate - retire at migration |
-| /online-yoga-personal-training.html | indexable | y | y |  |
+| /online-personal-training.html | indexable | y | y | Renamed from /online-yoga-personal-training.html; old path forwards with meta refresh and canonical to this URL |
+| /online-yoga-personal-training.html | redirect-stub | n | n | noindex,follow; meta refresh and fallback link to /online-personal-training.html#pt-application |
 | /personal-training-consultation.html | indexable | y | y |  |
 | /pricing.html | redirect-stub | n | n | meta-refresh to /hybrid-fitness.html#pricing; use a 301 redirect at the edge |
 | /seo/pinterest-pin-template.html | indexable | n | n |  |
